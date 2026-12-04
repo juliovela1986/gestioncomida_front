@@ -1,95 +1,52 @@
 # Estado actual de la app (frontend)
 
-Fecha de referencia: 2026-03-22
+Fecha de referencia: **2026-12-04**
+
+## Fase del producto
+
+| Hito | Estado | Ref. |
+| --- | --- | --- |
+| MVP / soft launch amigos | **Cerrado** | [SCRUM-98](https://juliovela86.atlassian.net/browse/SCRUM-98) |
+| Ratificación Google + Play Store | **Producción live** (~20-nov-2026) | [SCRUM-136](https://juliovela86.atlassian.net/browse/SCRUM-136), [SCRUM-54](https://juliovela86.atlassian.net/browse/SCRUM-54) |
+| Trabajo activo | Cola **post-prod** | [SCRUM-187](https://juliovela86.atlassian.net/browse/SCRUM-187) |
+| Freemium / ads | Pendiente de tracción | [SCRUM-137](https://juliovela86.atlassian.net/browse/SCRUM-137) |
+
+- App publicada en Google Play (gratis, sin AdMob/IAP en v1).
+- Distribución principal: **Play Store** (ya no soft-launch por APK sideload).
+- Versión app (`pubspec.yaml`): `1.0.9+11` (bump reciente: pills caducidad, SCRUM-193).
 
 ## Contexto de despliegue
 
-- Backend desplegado en OVH Cloud.
-- Desarrollo del frontend en local apuntando al backend remoto.
-- Distribucion actual en APK de pruebas para recopilar tickets reales.
+- Backend en VPS / OVH (`api-gestioncomida.duckdns.org`).
+- Auth Keycloak (`auth-gestioncomida.duckdns.org`).
+- Desarrollo local del frontend puede apuntar al backend remoto.
+- Firma release: `docs/PLAY_RELEASE_SIGNING.md`.
 
 ## Funcionalidades implementadas
 
-- Autenticacion con Keycloak (login WebView + refresco de token).
-- Procesamiento de tickets por:
-  - imagen,
-  - PDF,
-  - creacion manual.
-- Validacion de ticket:
-  - edicion de lineas,
-  - borrado/alta de lineas,
-  - confirmacion de sincronizacion.
-- Inventario:
-  - productos agrupados,
-  - lotes,
-  - fechas de caducidad/alerta,
-  - gestion de stock.
-- Ubicaciones:
-  - CRUD de ubicaciones,
-  - seleccion de ubicacion al procesar ticket.
-- Caducidades:
-  - pantalla de productos caducados/proximos,
-  - gestor de fechas por linea tras sincronizar ticket.
-- Notificaciones:
-  - listado de notificaciones,
-  - marcado de leidas,
-  - navegacion contextual.
-- Push notifications:
-  - registro de token FCM,
-  - prueba de envio desde backend,
-  - manejo foreground/background.
-- Compras:
-  - lista de la compra,
-  - catalogo de productos.
-- Extra:
-  - estadisticas,
-  - modo oscuro,
-  - multidioma (es, en, ca, eu, gl).
+- Autenticación con Keycloak (login WebView + refresco de token).
+- Procesamiento de tickets por imagen, PDF y creación manual.
+- Validación de ticket (edición / borrado / alta de líneas, sync).
+- Inventario (productos, lotes, caducidad/alerta, stock).
+- Ubicaciones (CRUD + selección al procesar ticket).
+- Caducidades (próximos/caducados, gestor de fechas).
+- Notificaciones in-app + FCM (registro token, foreground/background).
+- Lista de la compra y catálogo.
+- Comparativa de precios por supermercado (preferencias zona/supers).
+- Extra: estadísticas, modo oscuro, multiidioma (es, en, ca, eu, gl).
 
-## Navegacion principal observada
+## Navegación principal
 
 En `lib/screens/main_navigation_screen.dart`:
 
-- Home
-- Inventario
-- Tickets
-- Compras
-- Mas
+- Home · Inventario · Tickets · Compras · Más
 
-## Detalles detectados al revisar el front
+## Documentación histórica
 
-- Ademas de lo comentado, tambien esta implementado historial de tickets y edicion puntual de lineas/elementos.
-- Existe `lib/screens/home_screen.dart` pero la entrada activa parece ser `HomeTab` + `MainNavigationScreen`.
-- Hay bastante documentacion historica: se ha movido a `docs/archive/` para no mezclar con el estado vigente.
+- Soft launch APK (amigos): `docs/archive/GUIA_APK_SOFT_LAUNCH.md` — **histórico**.
+- Roadmap Play (plan de lanzamiento): `docs/ideas/ROADMAP_DESPLIEGUE_PLAY_STORE.md` — **completado**.
+- Ideas aparcadas: `docs/ideas/POST_MVP_PARKING_LOT_2026-11-11.md` · [SCRUM-177](https://juliovela86.atlassian.net/browse/SCRUM-177).
 
-## Limpieza de código completada
+## Siguiente foco
 
-### Fecha: 2026-03-22
-
-#### 1. ✅ Eliminación de pantallas legacy
-- **Eliminado**: `lib/screens/home_screen.dart` (archivo no usado, existía `HomeTab` como alternativa activa)
-- **Verificación**: No había referencias a `HomeScreen` en ningún archivo del proyecto
-
-#### 2. ✅ Auditoría de logs
-- **Resultado**: No se encontraron logs `print()` en servicios ni pantallas
-- **Estado**: Código limpio en este aspecto
-
-#### 3. ✅ Consolidación de documentación FCM
-- **Creado**: `docs/FCM_SETUP_AND_MANAGEMENT.md`
-- **Contenido consolidado**:
-  - Configuración inicial de Firebase
-  - Navegación desde notificaciones (foreground/background/terminated)
-  - Tipos de notificaciones soportadas
-  - Token registration en login
-  - Token deletion en logout
-  - Testing y verificación
-  - Notas importantes
-- **Archivos históricos**: Permanecen en `docs/archive/` para referencia
-
-## Siguiente ciclo de mejoras
-
-1. Considerar agregar más tests unitarios para servicios críticos
-2. Revisar y optimizar imports no usados en archivos
-3. Documentar patrones de estado management (provider)
-4. Crear guía de contribución para futuros desarrolladores
-
+Priorizar la cola **post-prod** ([SCRUM-187](https://juliovela86.atlassian.net/browse/SCRUM-187)): UX/notificaciones, estabilidad, spikes de producto. No reabrir trabajo de validación MVP.

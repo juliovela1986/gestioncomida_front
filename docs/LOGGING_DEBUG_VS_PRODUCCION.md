@@ -123,4 +123,4 @@ Fuera de alcance inicial: backend logging (SLF4J ya tiene niveles).
 
 - Flujo validación ticket / `rawText` en `ticket_validation_screen.dart`
 - Guía captura (añadir enlace concreto al implementar)
-- Soft launch / builds release (SCRUM-98)
+- Builds release / producción Play (soft launch SCRUM-98 cerrado; ver `docs/ESTADO_ACTUAL_APP.md`)
