@@ -1,6 +1,9 @@
 # Parking lot post-MVP — 2026-11-11
 
-Fuente: chat WhatsApp (10/11/2026). **No implementar durante soft-launch / cierre MVP.**  
+Fuente: chat WhatsApp (10/11/2026).
+
+> **2026-12-04:** Soft launch / MVP **cerrados**; app en Play. Estas ideas siguen aparcadas frente a la cola operativa [SCRUM-187](https://juliovela86.atlassian.net/browse/SCRUM-187) (prioridad post-prod).
+
 Épica [SCRUM-177](https://juliovela86.atlassian.net/browse/SCRUM-177) · label `post-mvp`  
 - [SCRUM-178](https://juliovela86.atlassian.net/browse/SCRUM-178) agente/skills  
 - [SCRUM-179](https://juliovela86.atlassian.net/browse/SCRUM-179) control de gastos  

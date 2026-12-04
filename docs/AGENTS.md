@@ -10,7 +10,7 @@ Guía para agentes de IA que trabajan en este repositorio. Objetivo: **menos tok
 
 Stack principal: **Flutter · Dart 2.19+ · Dio · Provider · Firebase (FCM) · Keycloak (OAuth2/WebView) · flutter_secure_storage**.
 
-Plataformas objetivo: **Android** (APK de pruebas), con soporte también en Windows/Linux/macOS/iOS.
+Plataformas objetivo: **Android** (**publicada en Google Play**, producción ~20-nov-2026), con soporte también en Windows/Linux/macOS/iOS. Estado producto: `docs/ESTADO_ACTUAL_APP.md` · cola post-prod [SCRUM-187](https://juliovela86.atlassian.net/browse/SCRUM-187).
 
 ---
 

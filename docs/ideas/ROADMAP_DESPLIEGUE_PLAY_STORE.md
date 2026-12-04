@@ -1,15 +1,17 @@
 # Roadmap de despliegue en Google Play Store
 
-## Objetivo
+> **COMPLETADO (2026-12-04):** App **ratificada por Google** y **publicada en producción** (~20-nov-2026).  
+> Tickets: [SCRUM-136](https://juliovela86.atlassian.net/browse/SCRUM-136) · [SCRUM-54](https://juliovela86.atlassian.net/browse/SCRUM-54) · soft launch cerrado [SCRUM-98](https://juliovela86.atlassian.net/browse/SCRUM-98).  
+> Trabajo activo: cola post-prod [SCRUM-187](https://juliovela86.atlassian.net/browse/SCRUM-187). Estado: [`docs/ESTADO_ACTUAL_APP.md`](../ESTADO_ACTUAL_APP.md).
+
+## Objetivo (histórico)
 Definir un plan claro para publicar `gestioncomida_front` en Google Play de forma segura, con pruebas previas, checklist de cumplimiento y despliegue gradual.
 
-## Contexto actual
-- Front Flutter operativo con APK de pruebas generada.
-- Version actual en `pubspec.yaml`: `1.0.1+3`.
+## Contexto al planificar (histórico)
+- Front Flutter operativo; ahora en Play con versionado release (`pubspec.yaml` vigente: ver repo).
 - Configuracion Android en `android/app/build.gradle.kts`.
-- `signingConfigs.release` listo si existe `android/key.properties`; sin el fichero, release cae a debug (solo local).
+- `signingConfigs.release` con `android/key.properties` (local, fuera de git).
 - Guía: `docs/PLAY_RELEASE_SIGNING.md` · script `android/create_upload_keystore.ps1`.
-- Runbook Console (back repo): `docs/MVP/PLAY_CONSOLE_LAUNCH_RUNBOOK.md`.
 
 ## Entregables del plan
 1. Artefacto de publicacion: AAB firmado en release.
