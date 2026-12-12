@@ -51,7 +51,8 @@ class _MainNavigationScreenState extends State<MainNavigationScreen> with Widget
     final l10n = AppLocalizations.of(context);
     final prefs = Provider.of<PreferencesService>(context);
 
-    // SCRUM-190: SafeArea inferior — con nav por 3 botones el sistema solapaba la barra.
+    // SCRUM-190 + SCRUM-204: AppBar de cada tab gestiona status bar;
+    // SafeArea inferior evita overlap con nav 3 botones / gesture (edge-to-edge).
     return Scaffold(
       key: ValueKey(prefs.locale.languageCode),
       body: IndexedStack(

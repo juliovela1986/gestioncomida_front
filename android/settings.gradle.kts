@@ -19,8 +19,11 @@ pluginManagement {
 
 plugins {
     id("dev.flutter.flutter-plugin-loader") version "1.0.0"
-    id("com.android.application") version "8.11.1" apply false
+    // SCRUM-204: 8.13.x habilita optimizedResourceShrinking; AGP 9 queda pendiente
+    // (Flutter 3.41.5 — full AGP 9 + built-in Kotlin en 3.44+/3.50).
+    id("com.android.application") version "8.13.2" apply false
     id("org.jetbrains.kotlin.android") version "2.2.20" apply false
+    id("com.google.gms.google-services") version "4.4.4" apply false
 }
 
 include(":app")

@@ -73,4 +73,6 @@ flutter {
 dependencies {
     implementation(platform("com.google.firebase:firebase-bom:34.10.0"))
     implementation("com.google.firebase:firebase-messaging")
+    // SCRUM-204: EdgeToEdge.enable / enableEdgeToEdge()
+    implementation("androidx.activity:activity-ktx:1.10.1")
 }
