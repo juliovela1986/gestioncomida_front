@@ -201,6 +201,12 @@ class AppLocalizations {
       'no_catalog_products': 'No hay productos en el catálogo',
       'brand': 'Marca',
       'category': 'Categoría',
+      // SCRUM-192
+      'inventory_view_list': 'Lista',
+      'inventory_view_categories': 'Categorías',
+      'category_filter_all': 'Todas',
+      'uncategorized': 'Sin categoría',
+      'products_count': '{count} productos',
       'perishable_with_days': 'Perecedero ({days} días)',
       'add_product': 'Añadir producto',
       'product_name': 'Nombre del producto',
@@ -513,6 +519,12 @@ class AppLocalizations {
       'no_catalog_products': 'No products in catalog',
       'brand': 'Brand',
       'category': 'Category',
+      // SCRUM-192
+      'inventory_view_list': 'List',
+      'inventory_view_categories': 'Categories',
+      'category_filter_all': 'All',
+      'uncategorized': 'Uncategorized',
+      'products_count': '{count} products',
       'perishable_with_days': 'Perishable ({days} days)',
       'add_product': 'Add product',
       'product_name': 'Product name',
@@ -825,6 +837,12 @@ class AppLocalizations {
       'no_catalog_products': 'No hi ha productes al catàleg',
       'brand': 'Marca',
       'category': 'Categoria',
+      // SCRUM-192
+      'inventory_view_list': 'Llista',
+      'inventory_view_categories': 'Categories',
+      'category_filter_all': 'Totes',
+      'uncategorized': 'Sense categoria',
+      'products_count': '{count} productes',
       'perishable_with_days': 'Pereceder ({days} dies)',
       'add_product': 'Afegir producte',
       'product_name': 'Nom del producte',
@@ -1137,6 +1155,12 @@ class AppLocalizations {
       'no_catalog_products': 'Ez dago produkturik katalogoan',
       'brand': 'Marka',
       'category': 'Kategoria',
+      // SCRUM-192
+      'inventory_view_list': 'Zerrenda',
+      'inventory_view_categories': 'Kategoriak',
+      'category_filter_all': 'Guztiak',
+      'uncategorized': 'Kategoriarik gabe',
+      'products_count': '{count} produktu',
       'perishable_with_days': 'Iraunkorra ({days} egun)',
       'add_product': 'Produktua gehitu',
       'product_name': 'Produktuen izena',
@@ -1449,6 +1473,12 @@ class AppLocalizations {
       'no_catalog_products': 'Non hai produtos no catálogo',
       'brand': 'Marca',
       'category': 'Categoría',
+      // SCRUM-192
+      'inventory_view_list': 'Lista',
+      'inventory_view_categories': 'Categorías',
+      'category_filter_all': 'Todas',
+      'uncategorized': 'Sen categoría',
+      'products_count': '{count} produtos',
       'perishable_with_days': 'Perecedeiro ({days} días)',
       'add_product': 'Engadir produto',
       'product_name': 'Nome do produto',
@@ -1691,6 +1721,13 @@ class AppLocalizations {
   String get notesHint => translate('notes_hint');
   String get brand => translate('brand');
   String get category => translate('category');
+  // SCRUM-192
+  String get inventoryViewList => translate('inventory_view_list');
+  String get inventoryViewCategories => translate('inventory_view_categories');
+  String get categoryFilterAll => translate('category_filter_all');
+  String get uncategorized => translate('uncategorized');
+  String productsCount(int count) =>
+      translate('products_count', params: {'count': count.toString()});
   String get addProduct => translate('add_product');
   String get productName => translate('product_name');
   String get quantity => translate('quantity');

@@ -19,6 +19,9 @@ class _InventoryScreenState extends State<InventoryScreen> {
   bool _isLoading = true;
   String _filter = 'all';
   String _locationFilter = 'all';
+  /// SCRUM-192: 'list' | 'categories'
+  String _viewMode = 'list';
+  String _categoryFilter = 'all';
   String _sortOrder = 'asc';
   String _searchQuery = '';
 
@@ -51,6 +54,11 @@ class _InventoryScreenState extends State<InventoryScreen> {
             _availableLocations.any((location) => location == _locationFilter);
         if (!hasSelectedLocation) {
           _locationFilter = 'all';
+        }
+        final hasSelectedCategory = _categoryFilter == 'all' ||
+            _availableCategoryKeys.contains(_categoryFilter);
+        if (!hasSelectedCategory) {
+          _categoryFilter = 'all';
         }
         _isLoading = false;
       });
@@ -100,12 +108,15 @@ class _InventoryScreenState extends State<InventoryScreen> {
         filtered = _products;
     }
     
-    // Filtrar por búsqueda
+    // Filtrar por búsqueda (nombre, marca, categoría)
     if (_searchQuery.isNotEmpty) {
       filtered = filtered.where((p) {
         final name = p.productName.toLowerCase();
         final brand = p.productBrand?.toLowerCase() ?? '';
-        return name.contains(_searchQuery) || brand.contains(_searchQuery);
+        final category = p.category?.toLowerCase() ?? '';
+        return name.contains(_searchQuery) ||
+            brand.contains(_searchQuery) ||
+            category.contains(_searchQuery);
       }).toList();
     }
 
@@ -114,6 +125,11 @@ class _InventoryScreenState extends State<InventoryScreen> {
       filtered = filtered.where((p) {
         return p.lots.any((lot) => lot.locationName == _locationFilter);
       }).toList();
+    }
+
+    // SCRUM-192: filtro CAT (solo en vista lista; en categorías se agrupa)
+    if (_viewMode == 'list' && _categoryFilter != 'all') {
+      filtered = filtered.where((p) => _categoryKey(p) == _categoryFilter).toList();
     }
     
     // Ordenar por fecha de caducidad
@@ -130,6 +146,45 @@ class _InventoryScreenState extends State<InventoryScreen> {
     });
     
     return filtered;
+  }
+
+  static const _uncategorizedKey = '__uncategorized__';
+
+  String _categoryKey(GroupedInventoryResponse product) {
+    final c = product.category?.trim();
+    if (c == null || c.isEmpty) return _uncategorizedKey;
+    return c;
+  }
+
+  String _categoryLabelForKey(String key, AppLocalizations l10n) {
+    if (key == _uncategorizedKey) return l10n.uncategorized;
+    return key;
+  }
+
+  List<String> get _availableCategoryKeys {
+    final keys = _products.map(_categoryKey).toSet().toList();
+    keys.sort((a, b) {
+      if (a == _uncategorizedKey) return 1;
+      if (b == _uncategorizedKey) return -1;
+      return a.toLowerCase().compareTo(b.toLowerCase());
+    });
+    return keys;
+  }
+
+  Map<String, List<GroupedInventoryResponse>> _groupByCategory(
+    List<GroupedInventoryResponse> products,
+  ) {
+    final map = <String, List<GroupedInventoryResponse>>{};
+    for (final p in products) {
+      map.putIfAbsent(_categoryKey(p), () => []).add(p);
+    }
+    final sortedKeys = map.keys.toList()
+      ..sort((a, b) {
+        if (a == _uncategorizedKey) return 1;
+        if (b == _uncategorizedKey) return -1;
+        return a.toLowerCase().compareTo(b.toLowerCase());
+      });
+    return {for (final k in sortedKeys) k: map[k]!};
   }
 
   LotDetail? _lotForNextExpiration(GroupedInventoryResponse product) {
@@ -217,6 +272,50 @@ class _InventoryScreenState extends State<InventoryScreen> {
             ],
           ),
           PopupMenuButton<String>(
+            icon: Icon(
+              Icons.category_outlined,
+              color: _categoryFilter != 'all' ? Colors.blue : null,
+            ),
+            tooltip: l10n.category,
+            onSelected: (value) {
+              setState(() {
+                _categoryFilter = value;
+                if (value != 'all') {
+                  _viewMode = 'list';
+                }
+              });
+            },
+            itemBuilder: (context) {
+              return [
+                PopupMenuItem(
+                  value: 'all',
+                  child: Row(
+                    children: [
+                      Icon(Icons.apps, color: _categoryFilter == 'all' ? Colors.blue : null),
+                      const SizedBox(width: 8),
+                      Text(l10n.categoryFilterAll),
+                    ],
+                  ),
+                ),
+                ..._availableCategoryKeys.map(
+                  (key) => PopupMenuItem(
+                    value: key,
+                    child: Row(
+                      children: [
+                        Icon(
+                          Icons.label_outline,
+                          color: _categoryFilter == key ? Colors.blue : null,
+                        ),
+                        const SizedBox(width: 8),
+                        Expanded(child: Text(_categoryLabelForKey(key, l10n))),
+                      ],
+                    ),
+                  ),
+                ),
+              ];
+            },
+          ),
+          PopupMenuButton<String>(
             icon: const Icon(Icons.location_on),
             tooltip: l10n.selectLocation,
             onSelected: (value) {
@@ -262,6 +361,27 @@ class _InventoryScreenState extends State<InventoryScreen> {
           : Column(
               children: [
                 Padding(
+                  padding: const EdgeInsets.fromLTRB(8, 8, 8, 0),
+                  child: SegmentedButton<String>(
+                    segments: [
+                      ButtonSegment(
+                        value: 'list',
+                        label: Text(l10n.inventoryViewList),
+                        icon: const Icon(Icons.view_list, size: 18),
+                      ),
+                      ButtonSegment(
+                        value: 'categories',
+                        label: Text(l10n.inventoryViewCategories),
+                        icon: const Icon(Icons.category, size: 18),
+                      ),
+                    ],
+                    selected: {_viewMode},
+                    onSelectionChanged: (selected) {
+                      setState(() => _viewMode = selected.first);
+                    },
+                  ),
+                ),
+                Padding(
                   padding: const EdgeInsets.all(8.0),
                   child: TextField(
                     controller: _searchController,
@@ -280,121 +400,146 @@ class _InventoryScreenState extends State<InventoryScreen> {
                     ),
                   ),
                 ),
-                Expanded(
-                  child: _filteredProducts.isEmpty
-                      ? Center(
-                          child: Column(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            children: [
-                              const Icon(Icons.inventory_2, size: 80, color: Colors.grey),
-                              const SizedBox(height: 16),
-                              Text(
-                                _searchQuery.isNotEmpty 
-                                    ? l10n.noProductsFound
-                                    : l10n.noProducts,
-                                style: const TextStyle(fontSize: 18, color: Colors.grey),
-                              ),
-                            ],
-                          ),
-                        )
-                      : ListView.builder(
-                          padding: const EdgeInsets.all(8),
-                          itemCount: _filteredProducts.length,
-                          itemBuilder: (context, index) {
-                            final product = _filteredProducts[index];
-                            final hasLotsWithoutDate = product.lots.any((l) => l.expirationDate == null);
-                            final nextExpDate = product.nextExpirationDate;
-                            final nextLot = _lotForNextExpiration(product);
-                            final daysUntil = nextLot?.daysUntilExpiration;
-                            final expiryColor = ExpiryStatusChip.colorFor(
-                              hasDate: nextExpDate != null,
-                              daysUntil: daysUntil,
-                            );
-                            
-                            // Obtener ubicaciones únicas de todos los lotes
-                            final locations = product.lots
-                                .where((l) => l.locationName != null && l.locationName!.isNotEmpty)
-                                .map((l) => l.locationName!)
-                                .toSet()
-                                .toList();
-                            
-                            return Card(
-                              margin: const EdgeInsets.symmetric(vertical: 4),
-                              color: daysUntil != null && daysUntil < 0
-                                  ? Colors.red.shade50
-                                  : null,
-                              child: ListTile(
-                                leading: CircleAvatar(
-                                  backgroundColor: expiryColor,
-                                  child: Text(
-                                    '${product.lotCount}',
-                                    style: const TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
-                                  ),
-                                ),
-                                title: Text(
-                                  product.productName,
-                                  style: const TextStyle(fontWeight: FontWeight.bold),
-                                ),
-                                subtitle: Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    if (product.productBrand != null)
-                                      Text('${product.productBrand}'),
-                                    Text(l10n.unitsInLots(product.totalQuantity.toString(), product.lotCount)),
-                                    if (locations.isNotEmpty)
-                                      Text(
-                                        '📍 ${locations.join(", ")}',
-                                        style: const TextStyle(color: Colors.blue, fontSize: 12),
-                                      ),
-                                    if (nextExpDate != null) ...[
-                                      const SizedBox(height: 4),
-                                      Wrap(
-                                        crossAxisAlignment: WrapCrossAlignment.center,
-                                        spacing: 8,
-                                        runSpacing: 4,
-                                        children: [
-                                          Text(
-                                            '${l10n.nextExpiration}: $nextExpDate',
-                                            style: TextStyle(
-                                              color: expiryColor,
-                                              fontWeight: FontWeight.w500,
-                                              fontSize: 12,
-                                            ),
-                                          ),
-                                          if (daysUntil != null)
-                                            ExpiryStatusChip(
-                                              daysUntil: daysUntil,
-                                              hasDate: true,
-                                            ),
-                                        ],
-                                      ),
-                                    ] else ...[
-                                      const SizedBox(height: 4),
-                                      const ExpiryStatusChip(daysUntil: null, hasDate: false),
-                                    ],
-                                    if (hasLotsWithoutDate)
-                                      Text(l10n.lotsWithoutDate, style: const TextStyle(color: Colors.orange)),
-                                  ],
-                                ),
-                                trailing: const Icon(Icons.arrow_forward_ios, size: 16),
-                                onTap: () async {
-                                  await Navigator.push(
-                                    context,
-                                    MaterialPageRoute(
-                                      builder: (_) => ProductLotsScreen(product: product),
-                                    ),
-                                  );
-                                  if (mounted) {
-                                    await _loadInventory();
-                                  }
-                                },
-                              ),
-                            );
-                          },
-                        ),
-                ),
+                Expanded(child: _buildInventoryBody(l10n)),
               ],
             ),
+    );
+  }
+
+  Widget _buildInventoryBody(AppLocalizations l10n) {
+    final products = _filteredProducts;
+    if (products.isEmpty) {
+      return Center(
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            const Icon(Icons.inventory_2, size: 80, color: Colors.grey),
+            const SizedBox(height: 16),
+            Text(
+              _searchQuery.isNotEmpty || _categoryFilter != 'all'
+                  ? l10n.noProductsFound
+                  : l10n.noProducts,
+              style: const TextStyle(fontSize: 18, color: Colors.grey),
+            ),
+          ],
+        ),
+      );
+    }
+
+    if (_viewMode == 'categories') {
+      final grouped = _groupByCategory(products);
+      return ListView(
+        padding: const EdgeInsets.all(8),
+        children: grouped.entries.map((entry) {
+          final label = _categoryLabelForKey(entry.key, l10n);
+          return Card(
+            margin: const EdgeInsets.symmetric(vertical: 4),
+            child: ExpansionTile(
+              leading: const Icon(Icons.folder_outlined),
+              title: Text(label, style: const TextStyle(fontWeight: FontWeight.bold)),
+              subtitle: Text(l10n.productsCount(entry.value.length)),
+              children: entry.value.map((p) => _buildProductTile(p, l10n)).toList(),
+            ),
+          );
+        }).toList(),
+      );
+    }
+
+    return ListView.builder(
+      padding: const EdgeInsets.all(8),
+      itemCount: products.length,
+      itemBuilder: (context, index) => _buildProductTile(products[index], l10n),
+    );
+  }
+
+  Widget _buildProductTile(GroupedInventoryResponse product, AppLocalizations l10n) {
+    final hasLotsWithoutDate = product.lots.any((l) => l.expirationDate == null);
+    final nextExpDate = product.nextExpirationDate;
+    final nextLot = _lotForNextExpiration(product);
+    final daysUntil = nextLot?.daysUntilExpiration;
+    final expiryColor = ExpiryStatusChip.colorFor(
+      hasDate: nextExpDate != null,
+      daysUntil: daysUntil,
+    );
+    final locations = product.lots
+        .where((l) => l.locationName != null && l.locationName!.isNotEmpty)
+        .map((l) => l.locationName!)
+        .toSet()
+        .toList();
+    final categoryLabel = _categoryLabelForKey(_categoryKey(product), l10n);
+
+    return Card(
+      margin: const EdgeInsets.symmetric(vertical: 4),
+      color: daysUntil != null && daysUntil < 0 ? Colors.red.shade50 : null,
+      child: ListTile(
+        leading: CircleAvatar(
+          backgroundColor: expiryColor,
+          child: Text(
+            '${product.lotCount}',
+            style: const TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
+          ),
+        ),
+        title: Text(
+          product.productName,
+          style: const TextStyle(fontWeight: FontWeight.bold),
+        ),
+        subtitle: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            if (product.productBrand != null) Text('${product.productBrand}'),
+            Text(
+              categoryLabel,
+              style: TextStyle(color: Colors.blueGrey.shade600, fontSize: 12),
+            ),
+            Text(l10n.unitsInLots(product.totalQuantity.toString(), product.lotCount)),
+            if (locations.isNotEmpty)
+              Text(
+                '📍 ${locations.join(", ")}',
+                style: const TextStyle(color: Colors.blue, fontSize: 12),
+              ),
+            if (nextExpDate != null) ...[
+              const SizedBox(height: 4),
+              Wrap(
+                crossAxisAlignment: WrapCrossAlignment.center,
+                spacing: 8,
+                runSpacing: 4,
+                children: [
+                  Text(
+                    '${l10n.nextExpiration}: $nextExpDate',
+                    style: TextStyle(
+                      color: expiryColor,
+                      fontWeight: FontWeight.w500,
+                      fontSize: 12,
+                    ),
+                  ),
+                  if (daysUntil != null)
+                    ExpiryStatusChip(
+                      daysUntil: daysUntil,
+                      hasDate: true,
+                    ),
+                ],
+              ),
+            ] else ...[
+              const SizedBox(height: 4),
+              const ExpiryStatusChip(daysUntil: null, hasDate: false),
+            ],
+            if (hasLotsWithoutDate)
+              Text(l10n.lotsWithoutDate, style: const TextStyle(color: Colors.orange)),
+          ],
+        ),
+        trailing: const Icon(Icons.arrow_forward_ios, size: 16),
+        onTap: () async {
+          await Navigator.push(
+            context,
+            MaterialPageRoute(
+              builder: (_) => ProductLotsScreen(product: product),
+            ),
+          );
+          if (mounted) {
+            await _loadInventory();
+          }
+        },
+      ),
     );
   }
 }

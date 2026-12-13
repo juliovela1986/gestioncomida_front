@@ -165,6 +165,8 @@ class InventoryService {
               catalogProductId: product.catalogProductId,
               productName: product.productName,
               productBrand: product.productBrand,
+              // SCRUM-192: no perder categoría al enriquecer ubicación
+              category: product.category,
               totalQuantity: product.totalQuantity,
               lotCount: product.lotCount,
               nextExpirationDate: product.nextExpirationDate,

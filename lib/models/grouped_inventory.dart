@@ -2,6 +2,8 @@ class GroupedInventoryResponse {
   final String? catalogProductId;
   final String productName;
   final String? productBrand;
+  /// SCRUM-192: categoría de catálogo (null/vacío → Sin categoría).
+  final String? category;
   final double totalQuantity;
   final int lotCount;
   final String? nextExpirationDate;
@@ -11,17 +13,25 @@ class GroupedInventoryResponse {
     this.catalogProductId,
     required this.productName,
     this.productBrand,
+    this.category,
     required this.totalQuantity,
     required this.lotCount,
     this.nextExpirationDate,
     required this.lots,
   });
 
+  String get categoryOrUncategorized {
+    final c = category?.trim();
+    if (c == null || c.isEmpty) return 'Sin categoría';
+    return c;
+  }
+
   factory GroupedInventoryResponse.fromJson(Map<String, dynamic> json) {
     return GroupedInventoryResponse(
       catalogProductId: json['catalogProductId'] as String?,
       productName: json['productName'] as String? ?? 'Sin nombre',
       productBrand: json['productBrand'] as String?,
+      category: json['category'] as String?,
       totalQuantity: (json['totalQuantity'] as num?)?.toDouble() ?? 0.0,
       lotCount: json['lotCount'] as int? ?? 0,
       nextExpirationDate: json['nextExpirationDate'] as String?,
