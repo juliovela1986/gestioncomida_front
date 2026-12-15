@@ -150,15 +150,67 @@ class _InventoryScreenState extends State<InventoryScreen> {
 
   static const _uncategorizedKey = '__uncategorized__';
 
+  /// Sinónimos ES/EN → clave canónica (SCRUM-206). Agrupa Fruits/fruits/fruta juntos.
+  static const Map<String, String> _categorySynonyms = {
+    'fruta': 'fruta',
+    'frutas': 'fruta',
+    'fruit': 'fruta',
+    'fruits': 'fruta',
+    'bebidas': 'bebidas',
+    'bebida': 'bebidas',
+    'drinks': 'bebidas',
+    'drink': 'bebidas',
+    'beverage': 'bebidas',
+    'beverages': 'bebidas',
+    'lácteos': 'lácteos',
+    'lacteos': 'lácteos',
+    'lácteo': 'lácteos',
+    'lacteo': 'lácteos',
+    'dairy': 'lácteos',
+    'carne': 'carne',
+    'carnes': 'carne',
+    'meat': 'carne',
+    'meats': 'carne',
+    'otros': 'otros',
+    'other': 'otros',
+    'others': 'otros',
+  };
+
   String _categoryKey(GroupedInventoryResponse product) {
+    // Zumos/néctares → Bebidas (no Fruta), aunque el catálogo diga fruit/fruta.
+    if (_looksLikeJuice(product.productName)) {
+      return 'bebidas';
+    }
     final c = product.category?.trim();
     if (c == null || c.isEmpty) return _uncategorizedKey;
-    return c;
+    final lower = c.toLowerCase();
+    return _categorySynonyms[lower] ?? lower;
+  }
+
+  /// Heurística UI (SCRUM-206): tickets Mercadona tipo PIÑA S/AZ, 5 FRUTAS P6, ZUMO…
+  static bool _looksLikeJuice(String? name) {
+    if (name == null || name.trim().isEmpty) return false;
+    final n = name.toUpperCase();
+    if (n.contains('ZUMO') || n.contains('NECTAR') || n.contains('NÉCTAR')) {
+      return true;
+    }
+    if (n.contains('5 FRUTAS') || n.contains('MULTIFRUT')) {
+      return true;
+    }
+    // S/AZ solo si el nombre parece fruta/zumo (evitar galletas S/AZ, etc.)
+    final sugarFree = n.contains('S/AZ') || n.contains('S/ AZ');
+    if (!sugarFree) return false;
+    const fruitHints = [
+      'PIÑA', 'PINA', 'NARANJA', 'MANZANA', 'MELOCOTON', 'MELOCOTÓN',
+      'FRUTA', 'UVA', 'TOMATE', 'LIMON', 'LIMÓN', 'POMELO',
+    ];
+    return fruitHints.any(n.contains);
   }
 
   String _categoryLabelForKey(String key, AppLocalizations l10n) {
     if (key == _uncategorizedKey) return l10n.uncategorized;
-    return key;
+    if (key.isEmpty) return key;
+    return '${key[0].toUpperCase()}${key.substring(1)}';
   }
 
   List<String> get _availableCategoryKeys {
