@@ -53,6 +53,26 @@ class AppLocalizations {
           'Si necesitas otro espacio, pon un nombre distinto («Nevera 2», «Cajón 1»).',
       'location_help_menu': 'Ayuda: ubicaciones',
       'location_help_subtitle': 'Nombre único vs tipo (nevera y cajones)',
+      'help_faq_title': 'Ayuda y guías',
+      'help_faq_subtitle': 'Tickets, ubicaciones, caducidad y lista',
+      'help_faq_intro': 'Respuestas cortas. Toca un tema para ampliarlo.',
+      'faq_ticket_title': 'Cómo fotografiar el ticket',
+      'faq_ticket_body':
+          'Buena luz (mejor de día), ticket plano y completo, fondo oscuro si puedes, '
+          'y usa el modo documento de la cámara antes de subir.\n'
+          'Evita fotos de noche con sombras hechas a toda prisa desde la app.\n'
+          'Si falla el OCR, vuelve a capturar o añade productos a mano; también puedes Reportar problema en Ajustes.',
+      'faq_expiry_title': 'Caducidad y alertas',
+      'faq_expiry_body':
+          'Cada lote puede tener fecha de caducidad y fecha de alerta.\n'
+          'La app te avisa según tus preferencias de limpieza de caducados en Ajustes '
+          '(frecuencia, día y hora).\n'
+          'Los caducados pueden archivarse o ir a la papelera; la papelera se purga tras los días de retención.',
+      'faq_shopping_title': 'Lista de la compra y precios',
+      'faq_shopping_body':
+          'Añade productos a la lista y compara precios entre supermercados.\n'
+          'Si la comparación tarda, está consultando datos: no pulses varias veces.\n'
+          'En Ajustes puedes elegir supermercados preferidos y código postal (Mercadona).',
       'create': 'Crear',
       'edit': 'Editar',
       'confirm_title': 'Confirmar',
@@ -385,6 +405,26 @@ class AppLocalizations {
           'For another space, use a different name («Fridge 2», «Drawer 1»).',
       'location_help_menu': 'Help: locations',
       'location_help_subtitle': 'Unique name vs type (fridge and drawers)',
+      'help_faq_title': 'Help and guides',
+      'help_faq_subtitle': 'Receipts, locations, expiry and shopping list',
+      'help_faq_intro': 'Short answers. Tap a topic to expand it.',
+      'faq_ticket_title': 'How to photograph the receipt',
+      'faq_ticket_body':
+          'Good light (daytime is best), flat and complete receipt, dark background if possible, '
+          'and use your camera document mode before uploading.\n'
+          'Avoid rushed night photos with shadows taken from inside the app.\n'
+          'If OCR fails, retake the photo or add products manually; you can also Report a problem in Settings.',
+      'faq_expiry_title': 'Expiry and alerts',
+      'faq_expiry_body':
+          'Each lot can have an expiry date and an alert date.\n'
+          'The app notifies you based on expired-item cleanup preferences in Settings '
+          '(frequency, weekday and time).\n'
+          'Expired items can be archived or moved to trash; trash is purged after retention days.',
+      'faq_shopping_title': 'Shopping list and prices',
+      'faq_shopping_body':
+          'Add products to the list and compare prices across stores.\n'
+          'If comparison takes a while, it is fetching data — do not tap repeatedly.\n'
+          'In Settings you can choose preferred stores and postal code (Mercadona).',
       'create': 'Create',
       'edit': 'Edit',
       'confirm_title': 'Confirm',
@@ -717,6 +757,25 @@ class AppLocalizations {
           'Si cal un altre espai, posa un nom diferent («Nevera 2», «Calaix 1»).',
       'location_help_menu': 'Ajuda: ubicacions',
       'location_help_subtitle': 'Nom únic vs tipus (nevera i calaixos)',
+      'help_faq_title': 'Ajuda i guies',
+      'help_faq_subtitle': 'Tiquets, ubicacions, caducitat i llista',
+      'help_faq_intro': 'Respostes curtes. Toca un tema per ampliar-lo.',
+      'faq_ticket_title': 'Com fotografiar el tiquet',
+      'faq_ticket_body':
+          'Bona llum (millor de dia), tiquet pla i complet, fons fosc si pots, '
+          'i mode document de la càmera abans de pujar.\n'
+          'Evita fotos de nit amb ombres fetes a corre-cuita des de l\'app.\n'
+          'Si falla l\'OCR, torna a capturar o afegeix productes a mà; també pots Reportar problema a Ajustos.',
+      'faq_expiry_title': 'Caducitat i alertes',
+      'faq_expiry_body':
+          'Cada lot pot tenir data de caducitat i data d\'alerta.\n'
+          'L\'app avisa segons les preferències de neteja de caducats a Ajustos.\n'
+          'Els caducats es poden arxivar o anar a la paperera.',
+      'faq_shopping_title': 'Llista de la compra i preus',
+      'faq_shopping_body':
+          'Afegeix productes a la llista i compara preus entre supermercats.\n'
+          'Si la comparació triga, està consultant dades: no premis diverses vegades.\n'
+          'A Ajustos pots triar supermercats preferits i codi postal (Mercadona).',
       'create': 'Crear',
       'edit': 'Editar',
       'confirm_title': 'Confirmar',
@@ -1048,6 +1107,25 @@ class AppLocalizations {
           'Ez erabili izen bera bi aldiz. Beste espazio baterako, izen desberdina erabili.',
       'location_help_menu': 'Laguntza: kokalekuak',
       'location_help_subtitle': 'Izen bakarra vs mota (hozkailua eta tiraderak)',
+      'help_faq_title': 'Laguntza eta gidak',
+      'help_faq_subtitle': 'Tiketak, kokalekuak, iraungitzea eta zerrenda',
+      'help_faq_intro': 'Erantzun laburrak. Sakatu gaia zabaltzeko.',
+      'faq_ticket_title': 'Nola fotografiatu tiketa',
+      'faq_ticket_body':
+          'Argi ona (egunez hobe), tiket laua eta osoa, atzealde iluna ahal bada, '
+          'eta kameraren dokumentu modua igo aurretik.\n'
+          'Saihestu gaueko argazki azkarrak itzalekin.\n'
+          'OCR huts egiten badu, berriro atera edo eskuz gehitu; Ajusteetan Arazoa salatu ere erabil dezakezu.',
+      'faq_expiry_title': 'Iraungitzea eta alertak',
+      'faq_expiry_body':
+          'Lote bakoitzak iraungitze-data eta alerta-data izan ditzake.\n'
+          'Aplikazioak Ajusteetako hobespenen arabera abisatzen du.\n'
+          'Iraungitakoak artxibatu edo zakarrontzira joan daitezke.',
+      'faq_shopping_title': 'Erosketa-zerrenda eta prezioak',
+      'faq_shopping_body':
+          'Gehitu produktuak zerrendan eta alderatu prezioak supermerkatuen artean.\n'
+          'Konparazioak denbora behar badu, datuak bilatzen ari da: ez sakatu behin eta berriro.\n'
+          'Ajusteetan supermerkatu hobetsiak eta posta-kodea (Mercadona) aukera ditzakezu.',
       'create': 'Sortu',
       'edit': 'Editatu',
       'confirm_title': 'Berretsi',
@@ -1380,6 +1458,25 @@ class AppLocalizations {
           'Se precisas outro espazo, pon un nome distinto.',
       'location_help_menu': 'Axuda: localizacións',
       'location_help_subtitle': 'Nome único vs tipo (neveira e caixóns)',
+      'help_faq_title': 'Axuda e guías',
+      'help_faq_subtitle': 'Tickets, localizacións, caducidade e lista',
+      'help_faq_intro': 'Respostas curtas. Toca un tema para amplialo.',
+      'faq_ticket_title': 'Como fotografar o ticket',
+      'faq_ticket_body':
+          'Boa luz (mellor de día), ticket plano e completo, fondo escuro se podes, '
+          'e modo documento da cámara antes de subir.\n'
+          'Evita fotos de noite con sombras feitas á présa.\n'
+          'Se falla o OCR, volve capturar ou engade produtos a man; tamén podes Informar dun problema en Axustes.',
+      'faq_expiry_title': 'Caducidade e alertas',
+      'faq_expiry_body':
+          'Cada lote pode ter data de caducidade e data de alerta.\n'
+          'A app avisa segundo as preferencias de limpeza de caducados en Axustes.\n'
+          'Os caducados poden arquivarse ou ir á papeleira.',
+      'faq_shopping_title': 'Lista da compra e prezos',
+      'faq_shopping_body':
+          'Engade produtos á lista e compara prezos entre supermercados.\n'
+          'Se a comparación tarda, está consultando datos: non pulses varias veces.\n'
+          'En Axustes podes elixir supermercados preferidos e código postal (Mercadona).',
       'create': 'Crear',
       'edit': 'Editar',
       'confirm_title': 'Confirmar',

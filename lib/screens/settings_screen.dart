@@ -15,8 +15,8 @@ import '../models/pending_expiration_item.dart';
 import '../models/shopping_preferences.dart';
 import '../core/app_globals.dart';
 import '../services/feedback_service.dart';
+import 'help_faq_screen.dart';
 import 'privacy_webview_screen.dart';
-import '../widgets/location_help_dialog.dart';
 
 typedef CleanupPreferencesLoader = Future<CleanupPreferencesResponseDto> Function();
 typedef CleanupPreferencesUpdater = Future<CleanupPreferencesResponseDto> Function(
@@ -389,11 +389,16 @@ class _SettingsScreenState extends State<SettingsScreen> {
             onTap: () => _openReportProblem(l10n),
           ),
           ListTile(
-            leading: const Icon(Icons.kitchen_outlined),
-            title: Text(l10n.translate('location_help_menu')),
-            subtitle: Text(l10n.translate('location_help_subtitle')),
+            leading: const Icon(Icons.help_outline),
+            title: Text(l10n.translate('help_faq_title')),
+            subtitle: Text(l10n.translate('help_faq_subtitle')),
             trailing: const Icon(Icons.chevron_right),
-            onTap: () => showLocationHelpDialog(context),
+            onTap: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (_) => const HelpFaqScreen()),
+              );
+            },
           ),
           const Divider(),
           Padding(
