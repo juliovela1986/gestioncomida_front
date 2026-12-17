@@ -15,7 +15,6 @@ import '../models/pending_expiration_item.dart';
 import '../models/shopping_preferences.dart';
 import '../core/app_globals.dart';
 import '../services/feedback_service.dart';
-import 'help_faq_screen.dart';
 import 'privacy_webview_screen.dart';
 
 typedef CleanupPreferencesLoader = Future<CleanupPreferencesResponseDto> Function();
@@ -387,18 +386,6 @@ class _SettingsScreenState extends State<SettingsScreen> {
             subtitle: Text(l10n.translate('report_problem_subtitle')),
             trailing: const Icon(Icons.email_outlined, size: 18),
             onTap: () => _openReportProblem(l10n),
-          ),
-          ListTile(
-            leading: const Icon(Icons.help_outline),
-            title: Text(l10n.translate('help_faq_title')),
-            subtitle: Text(l10n.translate('help_faq_subtitle')),
-            trailing: const Icon(Icons.chevron_right),
-            onTap: () {
-              Navigator.push(
-                context,
-                MaterialPageRoute(builder: (_) => const HelpFaqScreen()),
-              );
-            },
           ),
           const Divider(),
           Padding(

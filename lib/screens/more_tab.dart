@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'help_faq_screen.dart';
 import 'statistics_screen.dart';
 import 'settings_screen.dart';
 import 'price_insights_screen.dart';
@@ -53,6 +54,20 @@ class MoreTab extends StatelessWidget {
                   SnackBar(content: Text(l10n.translate('report_problem_no_mail_app'))),
                 );
               }
+            },
+          ),
+          const SizedBox(height: 16),
+          _buildOptionCard(
+            context,
+            icon: Icons.help_outline,
+            title: l10n.translate('help_faq_title'),
+            subtitle: l10n.translate('help_faq_subtitle'),
+            color: Colors.blue,
+            onTap: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (_) => const HelpFaqScreen()),
+              );
             },
           ),
           const SizedBox(height: 16),
