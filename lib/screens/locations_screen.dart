@@ -55,7 +55,10 @@ class _LocationsScreenState extends State<LocationsScreen> {
           children: [
             TextField(
               controller: nameController,
-              decoration: InputDecoration(labelText: l10n.translate('location_name_label')),
+              decoration: InputDecoration(
+                labelText: l10n.translate('location_name_label'),
+                helperText: 'Debe ser único (p. ej. Nevera, Nevera 2)',
+              ),
             ),
             TextField(
               controller: typeController,
