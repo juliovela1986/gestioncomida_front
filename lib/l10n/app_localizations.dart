@@ -39,6 +39,20 @@ class AppLocalizations {
       'edit_location': 'Editar ubicación',
       'location_name_label': 'Nombre',
       'location_type_label': 'Tipo',
+      'location_name_helper': 'Único. Ej.: Cajón 1, Nevera',
+      'location_type_helper': 'Zona o grupo. Ej.: Nevera, Cocina',
+      'location_help_title': 'Cómo nombrar ubicaciones',
+      'location_help_body':
+          'El Nombre identifica cada sitio y debe ser único.\n'
+          'El Tipo es una etiqueta libre (zona o grupo): no hace falta que sea único.\n\n'
+          'Ejemplo nevera con cajones:\n'
+          '• Nombre «Nevera», Tipo «Cocina»\n'
+          '• Nombre «Cajón 1», Tipo «Nevera»\n'
+          '• Nombre «Cajón 2», Tipo «Nevera»\n\n'
+          'No uses dos veces el mismo Nombre (p. ej. dos «Nevera»). '
+          'Si necesitas otro espacio, pon un nombre distinto («Nevera 2», «Cajón 1»).',
+      'location_help_menu': 'Ayuda: ubicaciones',
+      'location_help_subtitle': 'Nombre único vs tipo (nevera y cajones)',
       'create': 'Crear',
       'edit': 'Editar',
       'confirm_title': 'Confirmar',
@@ -357,6 +371,20 @@ class AppLocalizations {
       'edit_location': 'Edit location',
       'location_name_label': 'Name',
       'location_type_label': 'Type',
+      'location_name_helper': 'Must be unique. E.g. Drawer 1, Fridge',
+      'location_type_helper': 'Zone or group. E.g. Fridge, Kitchen',
+      'location_help_title': 'How to name locations',
+      'location_help_body':
+          'Name identifies each place and must be unique.\n'
+          'Type is a free label (zone or group); it does not need to be unique.\n\n'
+          'Fridge with drawers example:\n'
+          '• Name «Fridge», Type «Kitchen»\n'
+          '• Name «Drawer 1», Type «Fridge»\n'
+          '• Name «Drawer 2», Type «Fridge»\n\n'
+          'Do not reuse the same Name (e.g. two «Fridge»). '
+          'For another space, use a different name («Fridge 2», «Drawer 1»).',
+      'location_help_menu': 'Help: locations',
+      'location_help_subtitle': 'Unique name vs type (fridge and drawers)',
       'create': 'Create',
       'edit': 'Edit',
       'confirm_title': 'Confirm',
@@ -675,6 +703,20 @@ class AppLocalizations {
       'edit_location': 'Editar ubicació',
       'location_name_label': 'Nom',
       'location_type_label': 'Tipus',
+      'location_name_helper': 'Únic. Ex.: Calaix 1, Nevera',
+      'location_type_helper': 'Zona o grup. Ex.: Nevera, Cuina',
+      'location_help_title': 'Com anomenar ubicacions',
+      'location_help_body':
+          'El Nom identifica cada lloc i ha de ser únic.\n'
+          'El Tipus és una etiqueta lliure (zona o grup); no cal que sigui única.\n\n'
+          'Exemple nevera amb calaixos:\n'
+          '• Nom «Nevera», Tipus «Cuina»\n'
+          '• Nom «Calaix 1», Tipus «Nevera»\n'
+          '• Nom «Calaix 2», Tipus «Nevera»\n\n'
+          'No facis servir el mateix Nom dues vegades. '
+          'Si cal un altre espai, posa un nom diferent («Nevera 2», «Calaix 1»).',
+      'location_help_menu': 'Ajuda: ubicacions',
+      'location_help_subtitle': 'Nom únic vs tipus (nevera i calaixos)',
       'create': 'Crear',
       'edit': 'Editar',
       'confirm_title': 'Confirmar',
@@ -993,6 +1035,19 @@ class AppLocalizations {
       'edit_location': 'Kokalekua editatu',
       'location_name_label': 'Izena',
       'location_type_label': 'Mota',
+      'location_name_helper': 'Bakarra izan behar du. Adib.: Tiradera 1, Hozkailua',
+      'location_type_helper': 'Eremua edo taldea. Adib.: Hozkailua, Sukaldea',
+      'location_help_title': 'Nola izendatu kokalekuak',
+      'location_help_body':
+          'Izenak toki bakoitza identifikatu behar du eta bakarra izan behar du.\n'
+          'Mota etiketarik libre bat da (eremua edo taldea); ez du bakarra izan beharrik.\n\n'
+          'Hozkailua tiraderekin adibidea:\n'
+          '• Izena «Hozkailua», Mota «Sukaldea»\n'
+          '• Izena «Tiradera 1», Mota «Hozkailua»\n'
+          '• Izena «Tiradera 2», Mota «Hozkailua»\n\n'
+          'Ez erabili izen bera bi aldiz. Beste espazio baterako, izen desberdina erabili.',
+      'location_help_menu': 'Laguntza: kokalekuak',
+      'location_help_subtitle': 'Izen bakarra vs mota (hozkailua eta tiraderak)',
       'create': 'Sortu',
       'edit': 'Editatu',
       'confirm_title': 'Berretsi',
@@ -1311,6 +1366,20 @@ class AppLocalizations {
       'edit_location': 'Editar localización',
       'location_name_label': 'Nome',
       'location_type_label': 'Tipo',
+      'location_name_helper': 'Único. Ex.: Caixón 1, Neveira',
+      'location_type_helper': 'Zona ou grupo. Ex.: Neveira, Cociña',
+      'location_help_title': 'Como nomear localizacións',
+      'location_help_body':
+          'O Nome identifica cada sitio e debe ser único.\n'
+          'O Tipo é unha etiqueta libre (zona ou grupo); non precisa ser única.\n\n'
+          'Exemplo neveira con caixóns:\n'
+          '• Nome «Neveira», Tipo «Cociña»\n'
+          '• Nome «Caixón 1», Tipo «Neveira»\n'
+          '• Nome «Caixón 2», Tipo «Neveira»\n\n'
+          'Non uses dúas veces o mesmo Nome. '
+          'Se precisas outro espazo, pon un nome distinto.',
+      'location_help_menu': 'Axuda: localizacións',
+      'location_help_subtitle': 'Nome único vs tipo (neveira e caixóns)',
       'create': 'Crear',
       'edit': 'Editar',
       'confirm_title': 'Confirmar',

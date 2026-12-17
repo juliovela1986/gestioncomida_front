@@ -3,6 +3,7 @@ import '../core/error_utils.dart';
 import '../models/location.dart';
 import '../services/location_service.dart';
 import '../l10n/app_localizations.dart';
+import '../widgets/location_help_dialog.dart';
 
 class LocationsScreen extends StatefulWidget {
   const LocationsScreen({super.key});
@@ -34,13 +35,22 @@ class _LocationsScreenState extends State<LocationsScreen> {
     } catch (e) {
       if (mounted) {
         setState(() => _isLoading = false);
-        final l10n = AppLocalizations.of(context);
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(content: Text(userFriendlyError(e))),
         );
       }
     }
   }
+
+  InputDecoration _nameDecoration(AppLocalizations l10n) => InputDecoration(
+        labelText: l10n.translate('location_name_label'),
+        helperText: l10n.translate('location_name_helper'),
+      );
+
+  InputDecoration _typeDecoration(AppLocalizations l10n) => InputDecoration(
+        labelText: l10n.translate('location_type_label'),
+        helperText: l10n.translate('location_type_helper'),
+      );
 
   Future<void> _showCreateDialog() async {
     final l10n = AppLocalizations.of(context);
@@ -56,14 +66,19 @@ class _LocationsScreenState extends State<LocationsScreen> {
           children: [
             TextField(
               controller: nameController,
-              decoration: InputDecoration(
-                labelText: l10n.translate('location_name_label'),
-                helperText: 'Debe ser único (p. ej. Nevera, Nevera 2)',
-              ),
+              decoration: _nameDecoration(l10n),
             ),
             TextField(
               controller: typeController,
-              decoration: InputDecoration(labelText: l10n.translate('location_type_label')),
+              decoration: _typeDecoration(l10n),
+            ),
+            Align(
+              alignment: Alignment.centerLeft,
+              child: TextButton.icon(
+                onPressed: () => showLocationHelpDialog(context),
+                icon: const Icon(Icons.help_outline, size: 18),
+                label: Text(l10n.translate('location_help_menu')),
+              ),
             ),
           ],
         ),
@@ -115,11 +130,19 @@ class _LocationsScreenState extends State<LocationsScreen> {
           children: [
             TextField(
               controller: nameController,
-              decoration: InputDecoration(labelText: l10n.translate('location_name_label')),
+              decoration: _nameDecoration(l10n),
             ),
             TextField(
               controller: typeController,
-              decoration: InputDecoration(labelText: l10n.translate('location_type_label')),
+              decoration: _typeDecoration(l10n),
+            ),
+            Align(
+              alignment: Alignment.centerLeft,
+              child: TextButton.icon(
+                onPressed: () => showLocationHelpDialog(context),
+                icon: const Icon(Icons.help_outline, size: 18),
+                label: Text(l10n.translate('location_help_menu')),
+              ),
             ),
           ],
         ),
@@ -192,16 +215,34 @@ class _LocationsScreenState extends State<LocationsScreen> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    
+
     if (_isLoading) {
       return Scaffold(
-        appBar: AppBar(title: Text(l10n.manageLocations)),
+        appBar: AppBar(
+          title: Text(l10n.manageLocations),
+          actions: [
+            IconButton(
+              icon: const Icon(Icons.help_outline),
+              tooltip: l10n.translate('location_help_menu'),
+              onPressed: () => showLocationHelpDialog(context),
+            ),
+          ],
+        ),
         body: const Center(child: CircularProgressIndicator()),
       );
     }
 
     return Scaffold(
-      appBar: AppBar(title: Text(l10n.manageLocations)),
+      appBar: AppBar(
+        title: Text(l10n.manageLocations),
+        actions: [
+          IconButton(
+            icon: const Icon(Icons.help_outline),
+            tooltip: l10n.translate('location_help_menu'),
+            onPressed: () => showLocationHelpDialog(context),
+          ),
+        ],
+      ),
       floatingActionButton: FloatingActionButton(
         onPressed: _showCreateDialog,
         child: const Icon(Icons.add),

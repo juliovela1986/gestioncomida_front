@@ -16,6 +16,7 @@ import '../models/shopping_preferences.dart';
 import '../core/app_globals.dart';
 import '../services/feedback_service.dart';
 import 'privacy_webview_screen.dart';
+import '../widgets/location_help_dialog.dart';
 
 typedef CleanupPreferencesLoader = Future<CleanupPreferencesResponseDto> Function();
 typedef CleanupPreferencesUpdater = Future<CleanupPreferencesResponseDto> Function(
@@ -386,6 +387,13 @@ class _SettingsScreenState extends State<SettingsScreen> {
             subtitle: Text(l10n.translate('report_problem_subtitle')),
             trailing: const Icon(Icons.email_outlined, size: 18),
             onTap: () => _openReportProblem(l10n),
+          ),
+          ListTile(
+            leading: const Icon(Icons.kitchen_outlined),
+            title: Text(l10n.translate('location_help_menu')),
+            subtitle: Text(l10n.translate('location_help_subtitle')),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: () => showLocationHelpDialog(context),
           ),
           const Divider(),
           Padding(
