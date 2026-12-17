@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../core/error_utils.dart';
 import '../models/location.dart';
 import '../services/location_service.dart';
 import '../l10n/app_localizations.dart';
@@ -35,7 +36,7 @@ class _LocationsScreenState extends State<LocationsScreen> {
         setState(() => _isLoading = false);
         final l10n = AppLocalizations.of(context);
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('${l10n.translate('error_loading', params: {'error': e.toString()})}')),
+          SnackBar(content: Text(userFriendlyError(e))),
         );
       }
     }
@@ -88,7 +89,7 @@ class _LocationsScreenState extends State<LocationsScreen> {
               } catch (e) {
                 if (mounted) {
                   ScaffoldMessenger.of(context).showSnackBar(
-                    SnackBar(content: Text('Error: $e')),
+                    SnackBar(content: Text(userFriendlyError(e))),
                   );
                 }
               }
@@ -141,7 +142,7 @@ class _LocationsScreenState extends State<LocationsScreen> {
               } catch (e) {
                 if (mounted) {
                   ScaffoldMessenger.of(context).showSnackBar(
-                    SnackBar(content: Text('Error: $e')),
+                    SnackBar(content: Text(userFriendlyError(e))),
                   );
                 }
               }
@@ -181,7 +182,7 @@ class _LocationsScreenState extends State<LocationsScreen> {
       } catch (e) {
         if (mounted) {
           ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(content: Text('Error: $e')),
+            SnackBar(content: Text(userFriendlyError(e))),
           );
         }
       }
