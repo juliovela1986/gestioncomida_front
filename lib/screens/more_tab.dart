@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'app_intro_screen.dart';
 import 'help_faq_screen.dart';
 import 'statistics_screen.dart';
 import 'settings_screen.dart';
@@ -67,6 +68,23 @@ class MoreTab extends StatelessWidget {
               Navigator.push(
                 context,
                 MaterialPageRoute(builder: (_) => const HelpFaqScreen()),
+              );
+            },
+          ),
+          const SizedBox(height: 16),
+          _buildOptionCard(
+            context,
+            icon: Icons.school_outlined,
+            title: l10n.translate('intro_menu_title'),
+            subtitle: l10n.translate('intro_menu_subtitle'),
+            color: Colors.teal,
+            onTap: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  fullscreenDialog: true,
+                  builder: (_) => const AppIntroScreen(),
+                ),
               );
             },
           ),

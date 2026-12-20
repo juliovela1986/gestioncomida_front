@@ -8,6 +8,7 @@ import 'inventory_tab.dart'; // Volvemos a usar la pestaña de menú para Invent
 import 'tickets_history_screen.dart';
 import 'shopping_tab.dart';
 import 'more_tab.dart';
+import 'app_intro_screen.dart';
 import '../widgets/beta_notice_helper.dart';
 
 class MainNavigationScreen extends StatefulWidget {
@@ -23,14 +24,37 @@ class _MainNavigationScreenState extends State<MainNavigationScreen> with Widget
   
   // Clave para forzar el refresco de los datos en tickets
   Key _ticketsKey = UniqueKey();
+  bool _introGateChecked = false;
 
   @override
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (mounted) maybeShowBetaNotice(context);
+      if (mounted) _maybeShowFirstRunIntro();
     });
+  }
+
+  Future<void> _maybeShowFirstRunIntro() async {
+    if (_introGateChecked || !mounted) return;
+    _introGateChecked = true;
+
+    final prefs = Provider.of<PreferencesService>(context, listen: false);
+    if (!prefs.introCompleted) {
+      await Navigator.of(context).push<void>(
+        MaterialPageRoute(
+          fullscreenDialog: true,
+          builder: (_) => AppIntroScreen(
+            onFinished: () async {
+              await prefs.setIntroCompleted(true);
+              if (mounted) Navigator.of(context).pop();
+            },
+          ),
+        ),
+      );
+    }
+
+    if (mounted) await maybeShowBetaNotice(context);
   }
 
   @override

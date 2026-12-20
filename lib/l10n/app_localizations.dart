@@ -56,6 +56,28 @@ class AppLocalizations {
       'help_faq_title': 'Ayuda y guías',
       'help_faq_subtitle': 'Tickets, ubicaciones, caducidad y lista',
       'help_faq_intro': 'Respuestas cortas. Toca un tema para ampliarlo.',
+      'intro_menu_title': 'Ver la introducción',
+      'intro_menu_subtitle': 'Conoce la app en pocos pasos',
+      'intro_skip': 'Saltar',
+      'intro_next': 'Siguiente',
+      'intro_done': 'Ya lo tengo',
+      'intro_welcome_title': 'Bienvenido a ScanTicketFresh',
+      'intro_welcome_body':
+          'Organiza la comida de casa: tickets, inventario, caducidades y lista de la compra en un solo sitio.',
+      'intro_ticket_title': 'Sube tus tickets',
+      'intro_ticket_body':
+          'Fotografía o sube el PDF del ticket. Buena luz y ticket completo ayudan al reconocimiento. '
+          'También puedes crear tickets a mano.',
+      'intro_inventory_title': 'Inventario y ubicaciones',
+      'intro_inventory_body':
+          'Los productos van a tu inventario. Crea ubicaciones con nombre único '
+          '(p. ej. Nevera, Cajón 1) y un tipo libre (Nevera, Cocina…).',
+      'intro_expiry_title': 'Caducidad y avisos',
+      'intro_expiry_body':
+          'Añade fechas de caducidad y recibe alertas. Archiva o manda a la papelera lo que ya no sirva.',
+      'intro_shopping_title': 'Lista y precios',
+      'intro_shopping_body':
+          'Prepara la compra y compara precios entre supermercados. En Más tienes ayuda y guías cuando las necesites.',
       'faq_ticket_title': 'Cómo fotografiar el ticket',
       'faq_ticket_body':
           'Buena luz (mejor de día), ticket plano y completo, fondo oscuro si puedes, '
@@ -408,6 +430,28 @@ class AppLocalizations {
       'help_faq_title': 'Help and guides',
       'help_faq_subtitle': 'Receipts, locations, expiry and shopping list',
       'help_faq_intro': 'Short answers. Tap a topic to expand it.',
+      'intro_menu_title': 'View the introduction',
+      'intro_menu_subtitle': 'Learn the app in a few steps',
+      'intro_skip': 'Skip',
+      'intro_next': 'Next',
+      'intro_done': 'Got it',
+      'intro_welcome_title': 'Welcome to ScanTicketFresh',
+      'intro_welcome_body':
+          'Organize home food: receipts, inventory, expiry dates and shopping list in one place.',
+      'intro_ticket_title': 'Upload your receipts',
+      'intro_ticket_body':
+          'Photograph or upload the receipt PDF. Good light and a full ticket help recognition. '
+          'You can also create receipts manually.',
+      'intro_inventory_title': 'Inventory and locations',
+      'intro_inventory_body':
+          'Products go into your inventory. Create locations with a unique name '
+          '(e.g. Fridge, Drawer 1) and a free type (Fridge, Kitchen…).',
+      'intro_expiry_title': 'Expiry and alerts',
+      'intro_expiry_body':
+          'Add expiry dates and get alerts. Archive or move to trash what you no longer need.',
+      'intro_shopping_title': 'List and prices',
+      'intro_shopping_body':
+          'Plan shopping and compare store prices. Under More you will find help and guides anytime.',
       'faq_ticket_title': 'How to photograph the receipt',
       'faq_ticket_body':
           'Good light (daytime is best), flat and complete receipt, dark background if possible, '
@@ -760,6 +804,28 @@ class AppLocalizations {
       'help_faq_title': 'Ajuda i guies',
       'help_faq_subtitle': 'Tiquets, ubicacions, caducitat i llista',
       'help_faq_intro': 'Respostes curtes. Toca un tema per ampliar-lo.',
+      'intro_menu_title': 'Veure la introducció',
+      'intro_menu_subtitle': 'Coneix l\'app en pocs passos',
+      'intro_skip': 'Ometre',
+      'intro_next': 'Següent',
+      'intro_done': 'Ja ho tinc',
+      'intro_welcome_title': 'Benvingut a ScanTicketFresh',
+      'intro_welcome_body':
+          'Organitza el menjar de casa: tiquets, inventari, caducitats i llista de la compra en un sol lloc.',
+      'intro_ticket_title': 'Puja els teus tiquets',
+      'intro_ticket_body':
+          'Fotografia o puja el PDF del tiquet. Bona llum i tiquet complet ajuden al reconeixement. '
+          'També pots crear tiquets a mà.',
+      'intro_inventory_title': 'Inventari i ubicacions',
+      'intro_inventory_body':
+          'Els productes van al teu inventari. Crea ubicacions amb nom únic '
+          '(p. ex. Nevera, Calaix 1) i un tipus lliure (Nevera, Cuina…).',
+      'intro_expiry_title': 'Caducitat i avisos',
+      'intro_expiry_body':
+          'Afegeix dates de caducitat i rep alertes. Arxiva o envia a la paperera el que ja no serveixi.',
+      'intro_shopping_title': 'Llista i preus',
+      'intro_shopping_body':
+          'Prepara la compra i compara preus entre supermercats. A Més trobaràs ajuda i guies quan calgui.',
       'faq_ticket_title': 'Com fotografiar el tiquet',
       'faq_ticket_body':
           'Bona llum (millor de dia), tiquet pla i complet, fons fosc si pots, '
@@ -1110,6 +1176,28 @@ class AppLocalizations {
       'help_faq_title': 'Laguntza eta gidak',
       'help_faq_subtitle': 'Tiketak, kokalekuak, iraungitzea eta zerrenda',
       'help_faq_intro': 'Erantzun laburrak. Sakatu gaia zabaltzeko.',
+      'intro_menu_title': 'Sarrera ikusi',
+      'intro_menu_subtitle': 'Ezagutu app-a urrats gutxitan',
+      'intro_skip': 'Saltatu',
+      'intro_next': 'Hurrengoa',
+      'intro_done': 'Ulertuta',
+      'intro_welcome_title': 'Ongi etorri ScanTicketFresh-era',
+      'intro_welcome_body':
+          'Antolatu etxeko janaria: tiketak, inbentarioa, iraungitzeak eta erosketa-zerrenda toki bakarrean.',
+      'intro_ticket_title': 'Igo zure tiketak',
+      'intro_ticket_body':
+          'Argazkia atera edo tiketaren PDFa igo. Argi ona eta tiket osoa lagungarriak dira. '
+          'Eskuz ere sor ditzakezu.',
+      'intro_inventory_title': 'Inbentarioa eta kokalekuak',
+      'intro_inventory_body':
+          'Produktuak zure inbentariora joaten dira. Sortu kokalekuak izen bakarrarekin '
+          '(adib. Hozkailua, Tiradera 1) eta mota librearekin (Hozkailua, Sukaldea…).',
+      'intro_expiry_title': 'Iraungitzea eta abisuak',
+      'intro_expiry_body':
+          'Gehitu iraungitze-datak eta jaso alertak. Artxibatu edo paperontzira bidali behar ez duzuna.',
+      'intro_shopping_title': 'Zerrenda eta prezioak',
+      'intro_shopping_body':
+          'Prestatu erosketa eta alderatu supermerkatuen prezioak. Gehiago atalean laguntza eta gidak dituzu.',
       'faq_ticket_title': 'Nola fotografiatu tiketa',
       'faq_ticket_body':
           'Argi ona (egunez hobe), tiket laua eta osoa, atzealde iluna ahal bada, '
@@ -1461,6 +1549,28 @@ class AppLocalizations {
       'help_faq_title': 'Axuda e guías',
       'help_faq_subtitle': 'Tickets, localizacións, caducidade e lista',
       'help_faq_intro': 'Respostas curtas. Toca un tema para amplialo.',
+      'intro_menu_title': 'Ver a introdución',
+      'intro_menu_subtitle': 'Coñece a app en poucos pasos',
+      'intro_skip': 'Saltar',
+      'intro_next': 'Seguinte',
+      'intro_done': 'Xa o teño',
+      'intro_welcome_title': 'Benvido a ScanTicketFresh',
+      'intro_welcome_body':
+          'Organiza a comida da casa: tickets, inventario, caducidades e lista da compra nun só sitio.',
+      'intro_ticket_title': 'Sube os teus tickets',
+      'intro_ticket_body':
+          'Fotografa ou sobe o PDF do ticket. Boa luz e ticket completo axudan ao recoñecemento. '
+          'Tamén podes crear tickets a man.',
+      'intro_inventory_title': 'Inventario e localizacións',
+      'intro_inventory_body':
+          'Os produtos van ao teu inventario. Crea localizacións con nome único '
+          '(p. ex. Neveira, Caixón 1) e un tipo libre (Neveira, Cociña…).',
+      'intro_expiry_title': 'Caducidade e avisos',
+      'intro_expiry_body':
+          'Engade datas de caducidade e recibe alertas. Arquiva ou manda ao lixo o que xa non sirva.',
+      'intro_shopping_title': 'Lista e prezos',
+      'intro_shopping_body':
+          'Prepara a compra e compara prezos entre supermercados. En Máis tes axuda e guías cando as precises.',
       'faq_ticket_title': 'Como fotografar o ticket',
       'faq_ticket_body':
           'Boa luz (mellor de día), ticket plano e completo, fondo escuro se podes, '
