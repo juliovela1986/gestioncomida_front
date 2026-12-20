@@ -23,6 +23,10 @@ class ProductToManage {
   final double newQuantity;
   final String newInventoryItemId;
   final List<ExistingLot> existingLots;
+  final bool? isPerishable;
+  final DateTime? suggestedExpirationDate;
+  final DateTime? suggestedAlertDate;
+  final String? estimateSource;
 
   ProductToManage({
     required this.ticketLineId,
@@ -30,9 +34,21 @@ class ProductToManage {
     required this.newQuantity,
     required this.newInventoryItemId,
     required this.existingLots,
+    this.isPerishable,
+    this.suggestedExpirationDate,
+    this.suggestedAlertDate,
+    this.estimateSource,
   });
 
   factory ProductToManage.fromJson(Map<String, dynamic> json) {
+    DateTime? parseDate(dynamic value) {
+      if (value == null) return null;
+      if (value is String && value.isNotEmpty) {
+        return DateTime.tryParse(value);
+      }
+      return null;
+    }
+
     return ProductToManage(
       ticketLineId: json['ticketLineId'] as String? ?? '',
       productName: json['productName'] as String? ?? 'Sin nombre',
@@ -41,6 +57,10 @@ class ProductToManage {
       existingLots: (json['existingLots'] as List? ?? [])
           .map((l) => ExistingLot.fromJson(l as Map<String, dynamic>))
           .toList(),
+      isPerishable: json['isPerishable'] as bool?,
+      suggestedExpirationDate: parseDate(json['suggestedExpirationDate']),
+      suggestedAlertDate: parseDate(json['suggestedAlertDate']),
+      estimateSource: json['estimateSource'] as String?,
     );
   }
 }

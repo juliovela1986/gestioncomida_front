@@ -51,6 +51,8 @@ class _ExpirationDateManagerScreenState extends State<ExpirationDateManagerScree
       final response = await _ticketService.getExpirationManagement(widget.ticketId);
       final locs = await _locationService.getUserLocations();
       
+      // Recorrer todos los lotes nuevos del ticket, también aceite/especias.
+      // Los no perecederos se muestran para confirmar ubicación, sin pedir fecha.
       final productsNeedingDate = response.products
           .where((p) => p.newInventoryItemId.isNotEmpty)
           .toList();
@@ -69,6 +71,13 @@ class _ExpirationDateManagerScreenState extends State<ExpirationDateManagerScree
           if (defaultLoc.id.isNotEmpty) {
             _selectedLocations[p.ticketLineId] = defaultLoc.id;
           }
+          // Sugerencia del backend (reglas/categoría); el usuario puede cambiarla.
+          if (p.isPerishable != false && p.suggestedExpirationDate != null) {
+            _selectedDates[p.ticketLineId] = p.suggestedExpirationDate;
+            _selectedAlertDates[p.ticketLineId] = p.suggestedAlertDate ??
+                p.suggestedExpirationDate!
+                    .subtract(const Duration(days: 3));
+          }
         }
 
         // Pre-rellenar con datos asignados desde el editor de líneas (si los hay)
@@ -83,7 +92,7 @@ class _ExpirationDateManagerScreenState extends State<ExpirationDateManagerScree
           if (locId != null && locId.isNotEmpty) {
             _selectedLocations[p.ticketLineId] = locId;
           }
-          if (expDate != null) {
+          if (p.isPerishable != false && expDate != null) {
             _selectedDates[p.ticketLineId] = expDate;
             // Pre-rellenar alerta si existe o sugerir 3 días antes
             _selectedAlertDates[p.ticketLineId] =
@@ -186,13 +195,16 @@ class _ExpirationDateManagerScreenState extends State<ExpirationDateManagerScree
     }
   }
 
+  bool _needsExpirationDate(ProductToManage product) => product.isPerishable != false;
+
   Future<void> _confirmSave() async {
     final currentProduct = _products[_currentIndex];
     final selectedDate = _selectedDates[currentProduct.ticketLineId];
     final selectedAlertDate = _selectedAlertDates[currentProduct.ticketLineId];
     final selectedLocId = _selectedLocations[currentProduct.ticketLineId];
-    
-    if (selectedDate == null) {
+    final needsDate = _needsExpirationDate(currentProduct);
+
+    if (needsDate && selectedDate == null) {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(content: Text('Por favor, selecciona una fecha primero')),
       );
@@ -201,30 +213,39 @@ class _ExpirationDateManagerScreenState extends State<ExpirationDateManagerScree
 
     setState(() => _isSaving = true);
     try {
-      final expirationDate = DateFormat('yyyy-MM-dd').format(selectedDate);
+      if (needsDate) {
+        final expirationDate = DateFormat('yyyy-MM-dd').format(selectedDate!);
 
-      // El endpoint del ticket garantiza la asignación de caducidad por línea.
-      await _ticketService.assignExpirationDates(widget.ticketId, [
-        {
-          'ticketLineId': currentProduct.ticketLineId,
-          'expirationDate': expirationDate,
+        // El endpoint del ticket garantiza la asignación de caducidad por línea.
+        await _ticketService.assignExpirationDates(widget.ticketId, [
+          {
+            'ticketLineId': currentProduct.ticketLineId,
+            'expirationDate': expirationDate,
+          }
+        ]);
+
+        // Refuerzo: persistimos alerta/ubicación directamente sobre el lote creado.
+        if (currentProduct.newInventoryItemId.isNotEmpty) {
+          await _updateInventoryItemWithRetry(
+            currentProduct.newInventoryItemId,
+            {
+              'expirationDate': expirationDate,
+              if (selectedAlertDate != null)
+                'alertDate': DateFormat('yyyy-MM-dd').format(selectedAlertDate),
+              if (selectedLocId != null && selectedLocId.isNotEmpty)
+                'locationId': selectedLocId,
+            },
+          );
         }
-      ]);
-
-      // Refuerzo: persistimos alerta/ubicación directamente sobre el lote creado.
-      if (currentProduct.newInventoryItemId.isNotEmpty) {
+      } else if (currentProduct.newInventoryItemId.isNotEmpty &&
+          selectedLocId != null &&
+          selectedLocId.isNotEmpty) {
         await _updateInventoryItemWithRetry(
           currentProduct.newInventoryItemId,
-          {
-            'expirationDate': expirationDate,
-            if (selectedAlertDate != null)
-              'alertDate': DateFormat('yyyy-MM-dd').format(selectedAlertDate),
-            if (selectedLocId != null && selectedLocId.isNotEmpty)
-              'locationId': selectedLocId,
-          },
+          {'locationId': selectedLocId},
         );
       }
-      
+
       if (_currentIndex < _products.length - 1) {
         setState(() {
           _currentIndex++;
@@ -258,6 +279,7 @@ class _ExpirationDateManagerScreenState extends State<ExpirationDateManagerScree
     if (_products.isEmpty) return Scaffold(appBar: AppBar(), body: const Center(child: Text('Todo al día')));
 
     final product = _products[_currentIndex];
+    final needsDate = _needsExpirationDate(product);
     final expDate = _selectedDates[product.ticketLineId];
     final alertDate = _selectedAlertDates[product.ticketLineId];
 
@@ -283,43 +305,53 @@ class _ExpirationDateManagerScreenState extends State<ExpirationDateManagerScree
             ),
             const SizedBox(height: 20),
 
-            // Botón Fecha Caducidad
-            ListTile(
-              tileColor: Colors.blue.shade50,
-              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
-              leading: const Icon(Icons.event, color: Colors.blue),
-              title: Text(l10n.expirationDate),
-              subtitle: Text(expDate == null ? l10n.translate('tap_to_select') : DateFormat('dd/MM/yyyy').format(expDate)),
-              trailing: IconButton(
-                icon: const Icon(Icons.mic, color: Colors.blue),
-                onPressed: _showExpiryVoiceInput,
+            if (!needsDate)
+              ListTile(
+                tileColor: Colors.green.shade50,
+                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+                leading: const Icon(Icons.check_circle_outline, color: Colors.green),
+                title: const Text('No necesita caducidad'),
+                subtitle: const Text('Este producto se guarda en inventario sin fecha.'),
+              )
+            else ...[
+              // Botón Fecha Caducidad
+              ListTile(
+                tileColor: Colors.blue.shade50,
+                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+                leading: const Icon(Icons.event, color: Colors.blue),
+                title: Text(l10n.expirationDate),
+                subtitle: Text(expDate == null ? l10n.translate('tap_to_select') : DateFormat('dd/MM/yyyy').format(expDate)),
+                trailing: IconButton(
+                  icon: const Icon(Icons.mic, color: Colors.blue),
+                  onPressed: _showExpiryVoiceInput,
+                ),
+                onTap: _pickExpirationDate,
               ),
-              onTap: _pickExpirationDate,
-            ),
-            ExpiryDateQuickChips(
-              selectedDate: expDate,
-              onSelected: (date) {
-                setState(() {
-                  final lineId = product.ticketLineId;
-                  _selectedDates[lineId] = date;
-                  _selectedAlertDates.putIfAbsent(
-                    lineId,
-                    () => date.subtract(const Duration(days: 3)),
-                  );
-                });
-              },
-            ),
-            const SizedBox(height: 12),
+              ExpiryDateQuickChips(
+                selectedDate: expDate,
+                onSelected: (date) {
+                  setState(() {
+                    final lineId = product.ticketLineId;
+                    _selectedDates[lineId] = date;
+                    _selectedAlertDates.putIfAbsent(
+                      lineId,
+                      () => date.subtract(const Duration(days: 3)),
+                    );
+                  });
+                },
+              ),
+              const SizedBox(height: 12),
 
-            // Botón Fecha Alerta
-            ListTile(
-              tileColor: Colors.orange.shade50,
-              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
-              leading: const Icon(Icons.notifications_active, color: Colors.orange),
-              title: Text(l10n.alertDate),
-              subtitle: Text(alertDate == null ? l10n.translate('tap_to_select') : DateFormat('dd/MM/yyyy').format(alertDate)),
-              onTap: _pickAlertDate,
-            ),
+              // Botón Fecha Alerta
+              ListTile(
+                tileColor: Colors.orange.shade50,
+                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+                leading: const Icon(Icons.notifications_active, color: Colors.orange),
+                title: Text(l10n.alertDate),
+                subtitle: Text(alertDate == null ? l10n.translate('tap_to_select') : DateFormat('dd/MM/yyyy').format(alertDate)),
+                onTap: _pickAlertDate,
+              ),
+            ],
 
             const SizedBox(height: 40),
             Row(
@@ -337,12 +369,12 @@ class _ExpirationDateManagerScreenState extends State<ExpirationDateManagerScree
                 const SizedBox(width: 12),
                 Expanded(
                   child: ElevatedButton(
-                    onPressed: expDate != null && !_isSaving ? _confirmSave : null,
+                    onPressed: (!needsDate || expDate != null) && !_isSaving ? _confirmSave : null,
                     style: ElevatedButton.styleFrom(
                       minimumSize: const Size(double.infinity, 50),
                       backgroundColor: Colors.green,
                     ),
-                    child: Text(l10n.save.toUpperCase()),
+                    child: Text((needsDate ? l10n.save : 'Continuar').toUpperCase()),
                   ),
                 ),
               ],

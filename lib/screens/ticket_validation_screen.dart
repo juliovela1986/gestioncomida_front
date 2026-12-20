@@ -49,7 +49,7 @@ class _TicketValidationScreenState extends State<TicketValidationScreen> {
     if (initial != null) {
       final manualRequired = initial['manualReviewRequired'] == true;
       final message = initial['message']?.toString();
-      if (manualRequired || (message != null && message.isNotEmpty)) {
+      if (manualRequired) {
         _manualReviewHint = message?.isNotEmpty == true
             ? message
             : 'No se pudo procesar el ticket automáticamente. Añade los productos a mano.';
@@ -256,7 +256,7 @@ class _TicketValidationScreenState extends State<TicketValidationScreen> {
 
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('✅ Ticket sincronizado al inventario')),
+          const SnackBar(content: Text('Inventario actualizado. Confirma las caducidades pendientes.')),
         );
         // Siempre navegar a ExpirationDateManagerScreen.
         // Si el usuario pre-asignó datos en el editor, se pasan para pre-rellenar.

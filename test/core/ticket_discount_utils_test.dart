@@ -76,4 +76,100 @@ DTO. VALE  15% ACCESS OFIT
       closeTo(21.95, 0.01),
     );
   });
+
+  test('extrae ofertas y cupones ClubDia y cuadra total', () {
+    const diaRaw = '''
+GRUPO DIA
+LECHE ENTERA DIA
+6 ud  0,96  5,76 A
+OFERTAS(O) Y CUPONES ClubDia(C)
+O SOLOMILLOS POLLO DIA  -1,78
+C 10% NATA ASTURIANA  -0,29
+C 20% MC CAIN  -0,80
+TOTAL COMPRA GRUPO DIA
+48,27
+''';
+    expect(hasDiscountMarkers(diaRaw), isTrue);
+    expect(extractDiaOfferAndCouponDiscount(diaRaw), closeTo(2.87, 0.01));
+    expect(
+      calculateGlobalDiscount(
+        rawText: diaRaw,
+        subtotal: 51.14,
+        backendTicketTotal: '48.27',
+        supermarketName: 'DIA',
+      ),
+      closeTo(2.87, 0.01),
+    );
+    expect(
+      calculateTicketDisplayTotal(
+        subtotal: 51.14,
+        rawText: diaRaw,
+        backendTicketTotal: '48.27',
+        supermarketName: 'DIA',
+      ),
+      closeTo(48.27, 0.01),
+    );
+  });
+
+  test('OCR foto Día partido: cabecera, importes y TOTAL COMPRA', () {
+    const diaOcr = '''
+OFERTAS ( 0 ) Y
+CUPONES
+C1ubDia ( C )
+0 SOLOMILLOS
+POLLO DIA
+-1.78
+C 10 % NATA
+ASTURIANA
+-0.29
+C 20 % YC CAIN
+-0.80
+TOTAL
+COMPRA.
+GRUPO DIA
+48.27
+''';
+    expect(hasDiscountMarkers(diaOcr), isTrue);
+    expect(hasDiaOfferOrCouponMarkers(diaOcr), isTrue);
+    expect(extractDiaOfferAndCouponDiscount(diaOcr), closeTo(2.87, 0.01));
+    expect(extractDiaPaidTotal(diaOcr), closeTo(48.27, 0.01));
+    expect(
+      calculateGlobalDiscount(
+        rawText: diaOcr,
+        subtotal: 51.14,
+        backendTicketTotal: '51.14',
+        supermarketName: 'DIA',
+      ),
+      closeTo(2.87, 0.01),
+    );
+    expect(
+      calculateTicketDisplayTotal(
+        subtotal: 51.14,
+        rawText: diaOcr,
+        backendTicketTotal: '51.14',
+        supermarketName: 'DIA',
+      ),
+      closeTo(48.27, 0.01),
+    );
+  });
+
+  test('Día: si hay descuento, el total mostrado es subtotal menos descuento', () {
+    const diaOcrSinTotal = '''
+OFERTAS ( 0 ) Y
+CUPONES
+C1ubDia ( C )
+-1.78
+-0.29
+-0.80
+''';
+    expect(
+      calculateTicketDisplayTotal(
+        subtotal: 51.14,
+        rawText: diaOcrSinTotal,
+        backendTicketTotal: '51.14',
+        supermarketName: 'DIA',
+      ),
+      closeTo(48.27, 0.01),
+    );
+  });
 }
