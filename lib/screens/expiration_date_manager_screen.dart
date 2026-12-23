@@ -61,15 +61,14 @@ class _ExpirationDateManagerScreenState extends State<ExpirationDateManagerScree
         _products = productsNeedingDate;
         _locations = locs;
         
-        // Pre-seleccionar "Despensa" por defecto para cada producto
-        final defaultLoc = locs.firstWhere(
-          (l) => l.name.toLowerCase().contains('despensa'),
-          orElse: () => locs.isNotEmpty ? locs.first : LocationResponseDto(id: '', name: '', type: '', createdInstant: DateTime.now(), userId: ''),
-        );
-
+        // Ubicación sugerida por el backend. Si no hay regla clara, la elige el usuario.
         for (var p in productsNeedingDate) {
-          if (defaultLoc.id.isNotEmpty) {
-            _selectedLocations[p.ticketLineId] = defaultLoc.id;
+          final suggested = p.suggestedLocationId;
+          final suggestedExists = suggested != null &&
+              suggested.isNotEmpty &&
+              locs.any((location) => location.id == suggested);
+          if (suggestedExists) {
+            _selectedLocations[p.ticketLineId] = suggested;
           }
           // Sugerencia del backend (reglas/categoría); el usuario puede cambiarla.
           if (p.isPerishable != false && p.suggestedExpirationDate != null) {
@@ -197,16 +196,26 @@ class _ExpirationDateManagerScreenState extends State<ExpirationDateManagerScree
 
   bool _needsExpirationDate(ProductToManage product) => product.isPerishable != false;
 
-  Future<void> _confirmSave() async {
+  Future<void> _confirmSave() => _persistCurrentProduct(withoutDate: false);
+
+  Future<void> _confirmWithoutDate() => _persistCurrentProduct(withoutDate: true);
+
+  Future<void> _persistCurrentProduct({required bool withoutDate}) async {
     final currentProduct = _products[_currentIndex];
     final selectedDate = _selectedDates[currentProduct.ticketLineId];
     final selectedAlertDate = _selectedAlertDates[currentProduct.ticketLineId];
     final selectedLocId = _selectedLocations[currentProduct.ticketLineId];
-    final needsDate = _needsExpirationDate(currentProduct);
+    final needsDate = _needsExpirationDate(currentProduct) && !withoutDate;
 
     if (needsDate && selectedDate == null) {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(content: Text('Por favor, selecciona una fecha primero')),
+      );
+      return;
+    }
+    if (selectedLocId == null || selectedLocId.isEmpty) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Elige una ubicación para este producto')),
       );
       return;
     }
@@ -216,7 +225,6 @@ class _ExpirationDateManagerScreenState extends State<ExpirationDateManagerScree
       if (needsDate) {
         final expirationDate = DateFormat('yyyy-MM-dd').format(selectedDate!);
 
-        // El endpoint del ticket garantiza la asignación de caducidad por línea.
         await _ticketService.assignExpirationDates(widget.ticketId, [
           {
             'ticketLineId': currentProduct.ticketLineId,
@@ -224,7 +232,6 @@ class _ExpirationDateManagerScreenState extends State<ExpirationDateManagerScree
           }
         ]);
 
-        // Refuerzo: persistimos alerta/ubicación directamente sobre el lote creado.
         if (currentProduct.newInventoryItemId.isNotEmpty) {
           await _updateInventoryItemWithRetry(
             currentProduct.newInventoryItemId,
@@ -232,18 +239,28 @@ class _ExpirationDateManagerScreenState extends State<ExpirationDateManagerScree
               'expirationDate': expirationDate,
               if (selectedAlertDate != null)
                 'alertDate': DateFormat('yyyy-MM-dd').format(selectedAlertDate),
-              if (selectedLocId != null && selectedLocId.isNotEmpty)
-                'locationId': selectedLocId,
+              'locationId': selectedLocId,
             },
           );
         }
-      } else if (currentProduct.newInventoryItemId.isNotEmpty &&
-          selectedLocId != null &&
-          selectedLocId.isNotEmpty) {
-        await _updateInventoryItemWithRetry(
-          currentProduct.newInventoryItemId,
-          {'locationId': selectedLocId},
-        );
+      } else {
+        await _ticketService.assignExpirationDates(widget.ticketId, [
+          {
+            'ticketLineId': currentProduct.ticketLineId,
+            'expirationDate': '',
+          }
+        ]);
+        if (currentProduct.newInventoryItemId.isNotEmpty) {
+          await _updateInventoryItemWithRetry(
+            currentProduct.newInventoryItemId,
+            {
+              'expirationDate': '',
+              'alertDate': '',
+              'expirationConfirmed': true,
+              'locationId': selectedLocId,
+            },
+          );
+        }
       }
 
       if (_currentIndex < _products.length - 1) {
@@ -292,13 +309,16 @@ class _ExpirationDateManagerScreenState extends State<ExpirationDateManagerScree
             Text(product.productName, style: const TextStyle(fontSize: 22, fontWeight: FontWeight.bold), textAlign: TextAlign.center),
             const SizedBox(height: 20),
             
-            // Selector de Ubicación (Despensa por defecto)
             DropdownButtonFormField<String>(
+              key: ValueKey(product.ticketLineId),
               initialValue: _selectedLocations[product.ticketLineId],
               items: _locations.map((l) => DropdownMenuItem(value: l.id, child: Text(l.name))).toList(),
               onChanged: (v) => setState(() => _selectedLocations[product.ticketLineId] = v),
               decoration: InputDecoration(
                 labelText: l10n.translate('select_location'),
+                helperText: _selectedLocations[product.ticketLineId] == null
+                    ? 'Este producto no tiene una ubicación clara. Elígela tú.'
+                    : null,
                 border: const OutlineInputBorder(),
                 prefixIcon: const Icon(Icons.location_on, color: Colors.green),
               ),
@@ -350,6 +370,15 @@ class _ExpirationDateManagerScreenState extends State<ExpirationDateManagerScree
                 title: Text(l10n.alertDate),
                 subtitle: Text(alertDate == null ? l10n.translate('tap_to_select') : DateFormat('dd/MM/yyyy').format(alertDate)),
                 onTap: _pickAlertDate,
+              ),
+              const SizedBox(height: 12),
+              SizedBox(
+                width: double.infinity,
+                child: OutlinedButton.icon(
+                  onPressed: _isSaving ? null : _confirmWithoutDate,
+                  icon: const Icon(Icons.event_busy),
+                  label: const Text('SIN FECHA'),
+                ),
               ),
             ],
 

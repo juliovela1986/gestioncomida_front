@@ -27,6 +27,8 @@ class ProductToManage {
   final DateTime? suggestedExpirationDate;
   final DateTime? suggestedAlertDate;
   final String? estimateSource;
+  final String? suggestedLocationId;
+  final String? locationSource;
 
   ProductToManage({
     required this.ticketLineId,
@@ -38,6 +40,8 @@ class ProductToManage {
     this.suggestedExpirationDate,
     this.suggestedAlertDate,
     this.estimateSource,
+    this.suggestedLocationId,
+    this.locationSource,
   });
 
   factory ProductToManage.fromJson(Map<String, dynamic> json) {
@@ -61,6 +65,8 @@ class ProductToManage {
       suggestedExpirationDate: parseDate(json['suggestedExpirationDate']),
       suggestedAlertDate: parseDate(json['suggestedAlertDate']),
       estimateSource: json['estimateSource'] as String?,
+      suggestedLocationId: json['suggestedLocationId'] as String?,
+      locationSource: json['locationSource'] as String?,
     );
   }
 }

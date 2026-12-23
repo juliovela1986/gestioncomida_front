@@ -52,7 +52,7 @@ class TicketService {
     return ExpirationManagementResponse.fromJson(response.data);
   }
 
-  Future<void> assignExpirationDates(String ticketId, List<Map<String, String>> assignments) async {
+  Future<void> assignExpirationDates(String ticketId, List<Map<String, String?>> assignments) async {
     await _apiClient.dio.post('/api/tickets/$ticketId/assign-expiration-dates', data: assignments);
   }
 

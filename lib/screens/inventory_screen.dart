@@ -367,40 +367,6 @@ class _InventoryScreenState extends State<InventoryScreen> {
               ];
             },
           ),
-          PopupMenuButton<String>(
-            icon: const Icon(Icons.location_on),
-            tooltip: l10n.selectLocation,
-            onSelected: (value) {
-              setState(() => _locationFilter = value);
-            },
-            itemBuilder: (context) {
-              final locations = _availableLocations;
-              return [
-                PopupMenuItem(
-                  value: 'all',
-                  child: Row(
-                    children: [
-                      Icon(Icons.list, color: _locationFilter == 'all' ? Colors.blue : null),
-                      const SizedBox(width: 8),
-                      Text(l10n.all),
-                    ],
-                  ),
-                ),
-                ...locations.map(
-                  (location) => PopupMenuItem(
-                    value: location,
-                    child: Row(
-                      children: [
-                        Icon(Icons.location_on, color: _locationFilter == location ? Colors.blue : null),
-                        const SizedBox(width: 8),
-                        Expanded(child: Text(location)),
-                      ],
-                    ),
-                  ),
-                ),
-              ];
-            },
-          ),
           IconButton(
             icon: const Icon(Icons.refresh),
             tooltip: l10n.refresh,
@@ -412,6 +378,35 @@ class _InventoryScreenState extends State<InventoryScreen> {
           ? const Center(child: CircularProgressIndicator())
           : Column(
               children: [
+                if (_availableLocations.isNotEmpty)
+                  SizedBox(
+                    height: 48,
+                    child: ListView(
+                      scrollDirection: Axis.horizontal,
+                      padding: const EdgeInsets.fromLTRB(8, 8, 8, 0),
+                      children: [
+                        Padding(
+                          padding: const EdgeInsets.only(right: 8),
+                          child: FilterChip(
+                            label: Text(l10n.all),
+                            selected: _locationFilter == 'all',
+                            onSelected: (_) => setState(() => _locationFilter = 'all'),
+                          ),
+                        ),
+                        ..._availableLocations.map(
+                          (location) => Padding(
+                            padding: const EdgeInsets.only(right: 8),
+                            child: FilterChip(
+                              avatar: const Icon(Icons.location_on, size: 16),
+                              label: Text(location),
+                              selected: _locationFilter == location,
+                              onSelected: (_) => setState(() => _locationFilter = location),
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
                 Padding(
                   padding: const EdgeInsets.fromLTRB(8, 8, 8, 0),
                   child: SegmentedButton<String>(
