@@ -367,6 +367,17 @@ class _ShoppingListScreenState extends State<ShoppingListScreen> {
     }
   }
 
+  String _rankingPartialMessage(AppLocalizations l10n) {
+    final reason = _rankingPartialReason ?? '';
+    if (reason.toLowerCase().contains('carrefour')) {
+      return l10n.translate('compare_carrefour_unavailable');
+    }
+    if (reason.isNotEmpty) {
+      return reason;
+    }
+    return l10n.translate('compare_ranking_partial');
+  }
+
   Color _statusColor(CompareItemStatus? status) {
     switch (status) {
       case CompareItemStatus.ready:
@@ -465,14 +476,13 @@ class _ShoppingListScreenState extends State<ShoppingListScreen> {
     final title = conclusive
         ? l10n.translate('compare_ranking_title')
         : l10n.translate('compare_ranking_inconclusive_title');
-    final maxListHeight = MediaQuery.sizeOf(context).height * 0.4;
-    final previewCount = ranking.length < 2 ? ranking.length : 2;
-    final preview = ranking.take(previewCount).toList();
+    // Expandido: ranking usable. Plegado: solo cabecera, para ver productos.
+    final maxListHeight = MediaQuery.sizeOf(context).height * 0.55;
 
     return Card(
       margin: const EdgeInsets.fromLTRB(8, 0, 8, 8),
       child: Padding(
-        padding: const EdgeInsets.fromLTRB(12, 8, 12, 8),
+        padding: EdgeInsets.fromLTRB(12, _rankingExpanded ? 8 : 4, 12, _rankingExpanded ? 8 : 4),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           mainAxisSize: MainAxisSize.min,
@@ -481,7 +491,7 @@ class _ShoppingListScreenState extends State<ShoppingListScreen> {
               onTap: () => setState(() => _rankingExpanded = !_rankingExpanded),
               borderRadius: BorderRadius.circular(8),
               child: Padding(
-                padding: const EdgeInsets.symmetric(vertical: 4),
+                padding: const EdgeInsets.symmetric(vertical: 2),
                 child: Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
@@ -493,15 +503,15 @@ class _ShoppingListScreenState extends State<ShoppingListScreen> {
                             title,
                             style: const TextStyle(
                               fontWeight: FontWeight.bold,
-                              fontSize: 16,
+                              fontSize: 15,
                             ),
                           ),
                           if (!conclusive) ...[
-                            const SizedBox(height: 4),
+                            const SizedBox(height: 2),
                             Text(
-                              _rankingPartialReason?.isNotEmpty == true
-                                  ? _rankingPartialReason!
-                                  : l10n.translate('compare_ranking_partial'),
+                              _rankingPartialMessage(l10n),
+                              maxLines: _rankingExpanded ? 3 : 1,
+                              overflow: TextOverflow.ellipsis,
                               style: TextStyle(
                                 color: Colors.orange.shade800,
                                 fontSize: 12,
@@ -509,12 +519,14 @@ class _ShoppingListScreenState extends State<ShoppingListScreen> {
                             ),
                           ],
                           if (!_rankingExpanded) ...[
-                            const SizedBox(height: 4),
+                            const SizedBox(height: 2),
                             Text(
                               l10n.translate(
                                 'compare_ranking_summary',
                                 params: {'count': ranking.length.toString()},
                               ),
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
                               style: TextStyle(
                                 fontSize: 12,
                                 color: Colors.grey.shade700,
@@ -532,25 +544,7 @@ class _ShoppingListScreenState extends State<ShoppingListScreen> {
                 ),
               ),
             ),
-            if (!_rankingExpanded) ...[
-              const SizedBox(height: 4),
-              ...preview.asMap().entries.map(
-                    (e) => _rankingRow(
-                      l10n,
-                      index: e.key,
-                      row: e.value,
-                      conclusive: conclusive,
-                    ),
-                  ),
-              if (ranking.length > previewCount)
-                Align(
-                  alignment: Alignment.centerLeft,
-                  child: TextButton(
-                    onPressed: () => setState(() => _rankingExpanded = true),
-                    child: Text(l10n.translate('compare_ranking_expand')),
-                  ),
-                ),
-            ] else ...[
+            if (_rankingExpanded) ...[
               const SizedBox(height: 4),
               ConstrainedBox(
                 constraints: BoxConstraints(maxHeight: maxListHeight),

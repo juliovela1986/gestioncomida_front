@@ -423,15 +423,24 @@ void main() {
       expect(find.text('Cobertura parcial — no comparable'), findsOneWidget);
       expect(find.text('Cobertura desigual entre supermercados'), findsOneWidget);
       expect(find.text('Ranking acumulado'), findsNothing);
-      // Híbrido: cobertura parcial → ranking plegado (preview + productos visibles).
+      // Plegado: cabecera corta, sin preview de supers, productos visibles.
       expect(find.textContaining('supers · toca'), findsOneWidget);
       expect(find.text('Manzanas'), findsOneWidget);
-      expect(find.text('Ver todos los supers'), findsOneWidget);
+      expect(find.text('Ver todos los supers'), findsNothing);
+      expect(find.text('Ahorramas'), findsNothing);
+      expect(find.text('Hipercor'), findsNothing);
 
-      // Preview (2 filas): Ahorramas (2/2) por encima de Hipercor (1/2).
+      await tester.tap(find.text('Cobertura parcial — no comparable'));
+      await tester.pumpAndSettle();
+      expect(find.text('Ocultar ranking'), findsOneWidget);
+
+      // Expandido: Ahorramas (2/2) por encima de Hipercor (1/2).
       final ahorramas = tester.getTopLeft(find.text('Ahorramas').first);
       final hipercor = tester.getTopLeft(find.text('Hipercor').first);
       expect(ahorramas.dy < hipercor.dy, isTrue);
+
+      await tester.tap(find.text('Ocultar ranking'));
+      await tester.pumpAndSettle();
 
       // Expandir Manzanas → precios ordenados + sin precio para supers faltantes.
       await tester.ensureVisible(find.text('Manzanas'));

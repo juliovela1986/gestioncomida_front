@@ -431,6 +431,17 @@ class _TicketValidationScreenState extends State<TicketValidationScreen> {
     if (RegExp(r'\bDIA\b').hasMatch(raw) || raw.startsWith('DIA')) return 'DIA';
     if (raw.contains('ALCAMPO')) return 'ALCAMPO';
     if (raw.contains('CONSUM')) return 'CONSUM';
+    if (raw.contains('EROSKI')) return 'EROSKI';
+    if (raw.contains('AHORRAMAS') || raw.contains('AHORRA MAS')) return 'AHORRAMAS';
+    if (raw.contains('LIDL')) return 'LIDL';
+    if (raw.contains('ALDI')) return 'ALDI';
+    if (raw.contains('HIPERCOR')) return 'HIPERCOR';
+    if (raw.contains('SUPERCOR')) return 'SUPERCOR';
+    if (raw.contains('CORTE INGLES') ||
+        raw.contains('CORTE INGLÉS') ||
+        RegExp(r'\bECI\b').hasMatch(raw)) {
+      return 'EL CORTE INGLES';
+    }
     return 'N/A';
   }
 
